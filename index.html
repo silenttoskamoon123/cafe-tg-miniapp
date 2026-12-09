@@ -1,0 +1,2487 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аттестация бариста — Coffee Combo</title>
+<style>
+  :root{
+    --bg:#F6EFE4;
+    --card:#FFFFFF;
+    --ink:#2B1B12;
+    --muted:#7C6A5A;
+    --line:#EADFD0;
+    --accent:#B0602C;
+    --accent-soft:#F3E2D2;
+    --matcha:#5F7F4E;
+    --ok:#3F7A52;
+    --ok-soft:#E7F2E9;
+    --bad:#B8402B;
+    --bad-soft:#FBE8E3;
+    --shadow:0 18px 40px -22px rgba(60,35,20,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 12% -10%, #FFF8EE 0%, rgba(255,248,238,0) 60%),
+      radial-gradient(900px 500px at 100% 0%, #F0E3D2 0%, rgba(240,227,210,0) 55%),
+      var(--bg);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{max-width:880px;margin:0 auto;padding:26px 18px 70px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .logo{
+    width:44px;height:44px;border-radius:14px;flex:none;
+    background:linear-gradient(150deg,#4A2B19,#8A4B23);
+    color:#F7E7D3;display:grid;place-items:center;font-size:21px;
+    box-shadow:0 10px 20px -12px rgba(74,43,25,.8);
+  }
+  .brand h1{font-family:Georgia,"Times New Roman",serif;font-size:19px;margin:0;letter-spacing:.2px}
+  .brand p{margin:1px 0 0;font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .screen{display:none;animation:fade .35s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .hero{
+    background:var(--card);border:1px solid var(--line);border-radius:26px;
+    padding:34px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .hero:after{
+    content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#F6E7D4,#F6E7D4 40%,rgba(246,231,212,0) 70%);
+    opacity:.9;pointer-events:none;
+  }
+  .kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .hero h2{
+    font-family:Georgia,"Times New Roman",serif;font-size:38px;line-height:1.1;margin:10px 0 12px;font-weight:600;
+  }
+  .hero p.lead{color:var(--muted);margin:0 0 24px;font-size:15px;line-height:1.6;max-width:56ch}
+
+  .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:22px}
+  .mode{
+    text-align:left;background:#FFFDF9;border:1.5px solid var(--line);border-radius:18px;padding:16px 16px 15px;
+    cursor:pointer;transition:.18s;font:inherit;color:inherit;position:relative;
+  }
+  .mode:hover{border-color:#D9C3AC;transform:translateY(-2px)}
+  .mode.sel{border-color:var(--accent);background:#FFF8F0;box-shadow:0 0 0 3px rgba(176,96,44,.09)}
+  .mode b{display:block;font-size:15px;margin-bottom:3px}
+  .mode span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
+  .mode .tick{position:absolute;right:12px;top:12px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:11px;color:transparent}
+  .mode.sel .tick{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .field{margin-bottom:18px}
+  .field>label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-bottom:9px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chipbtn{
+    font:inherit;font-size:13.5px;padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);
+    background:#fff;cursor:pointer;transition:.15s;color:var(--ink)
+  }
+  .chipbtn:hover{border-color:#D9C3AC}
+  .chipbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .btn{
+    font:inherit;font-weight:600;font-size:15px;padding:13px 26px;border-radius:14px;border:0;cursor:pointer;
+    transition:.16s;display:inline-flex;align-items:center;gap:8px;justify-content:center;
+  }
+  .btn.primary{background:linear-gradient(160deg,#3F2415,#8A4B23);color:#FFF6EA;box-shadow:0 14px 26px -16px rgba(63,36,21,.9)}
+  .btn.primary:hover{transform:translateY(-1px);box-shadow:0 18px 30px -16px rgba(63,36,21,.9)}
+  .btn.primary:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+  .btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:#D9C3AC}
+  .btn.small{padding:9px 16px;font-size:13.5px;border-radius:11px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .quiet{font-size:12.5px;color:var(--muted)}
+
+  /* quiz */
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .counter{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .counter b{color:var(--ink)}
+  .bar{height:7px;border-radius:99px;background:#EADFD0;overflow:hidden;margin-bottom:20px}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#B0602C,#C98A4B);transition:width .45s cubic-bezier(.22,1,.36,1)}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 26px 22px;box-shadow:var(--shadow)}
+  .qhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .chip{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--matcha);background:#EDF3E9;padding:5px 11px;border-radius:99px}
+  .hintbtn{
+    font:inherit;font-size:13px;padding:7px 14px;border-radius:99px;border:1.5px dashed #DCC6AE;background:#FFFBF5;
+    cursor:pointer;color:var(--accent);font-weight:600;transition:.15s;display:inline-flex;align-items:center;gap:6px
+  }
+  .hintbtn:hover{background:#FFF3E4;border-style:solid}
+  .hintbtn.used{border-style:solid;background:#FFF3E4}
+  .prevnote{
+    display:flex;gap:9px;align-items:flex-start;
+    margin:0 0 14px;padding:10px 13px;border-radius:12px;
+    background:#FBF1E6;border:1px dashed #E3CBB2;
+    font-size:13.5px;line-height:1.5;color:#6B5140;animation:fade .25s ease
+  }
+  .prevnote .ic{font-size:14px;line-height:1.35;opacity:.85}
+  .prevnote b{color:#8A4B23;font-weight:700}
+  .qtext{font-family:Georgia,"Times New Roman",serif;font-size:25px;line-height:1.32;margin:0 0 20px;font-weight:600}
+  .options{display:grid;gap:10px}
+  .option{
+    display:flex;align-items:center;gap:13px;text-align:left;width:100%;
+    font:inherit;font-size:15.5px;padding:14px 16px;border-radius:15px;border:1.5px solid var(--line);
+    background:#FFFDFA;cursor:pointer;transition:.15s;color:var(--ink);line-height:1.35
+  }
+  .option:hover:not(:disabled){border-color:#D6BFA6;background:#FFF9F1;transform:translateX(2px)}
+  .option .key{
+    flex:none;width:26px;height:26px;border-radius:9px;background:#F2E7D9;color:#8A6A4E;
+    display:grid;place-items:center;font-size:12.5px;font-weight:700;transition:.15s
+  }
+  .option.sel{border-color:var(--accent);background:#FFF6EC;box-shadow:0 0 0 3px rgba(176,96,44,.08)}
+  .option.sel .key{background:var(--accent);color:#fff}
+  .option.ok{border-color:#8FBF9E;background:var(--ok-soft)}
+  .option.ok .key{background:var(--ok);color:#fff}
+  .option.no{border-color:#DFA597;background:var(--bad-soft)}
+  .option.no .key{background:var(--bad);color:#fff}
+  .option:disabled{cursor:default;opacity:1}
+  .numrow{display:flex;align-items:center;gap:12px;margin:4px 0 6px}
+  .numrow input{
+    font:inherit;font-size:20px;font-weight:700;width:130px;padding:12px 14px;border-radius:13px;
+    border:1.5px solid var(--line);background:#FFFDFA;color:var(--ink);text-align:center
+  }
+  .numrow input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(176,96,44,.1)}
+  .numrow .unit{color:var(--muted);font-size:15px}
+  .hintbox{
+    margin-top:16px;background:#FFFAF2;border:1px solid #F0E0CB;border-left:4px solid #C98A4B;
+    border-radius:12px;padding:13px 15px;font-size:14px;line-height:1.55;color:#5C4633;animation:fade .25s ease
+  }
+  .hintbox b{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#B0602C;margin-bottom:4px}
+  .hintbox .lvl2{margin-top:9px;padding-top:9px;border-top:1px dashed #EBD8C0}
+  .feedback{margin-top:16px;border-radius:14px;padding:15px 17px;animation:fade .25s ease}
+  .feedback.ok{background:var(--ok-soft);border:1px solid #CBE3D1}
+  .feedback.bad{background:var(--bad-soft);border:1px solid #F0CFC5}
+  .feedback .fh{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15.5px;margin-bottom:7px}
+  .feedback.ok .fh{color:var(--ok)}
+  .feedback.bad .fh{color:var(--bad)}
+  .feedback .ans{font-size:14px;margin-bottom:8px;color:#40301F}
+  .feedback .ans b{color:var(--ink)}
+  .feedback .ex{font-size:14px;line-height:1.6;color:#4A3A2B}
+  .qactions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .qactions .btn{flex:1;min-width:150px}
+
+  /* result */
+  .rescard{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:var(--shadow);text-align:center}
+  .ring{position:relative;width:172px;height:172px;margin:4px auto 16px}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+  .ring .val b{font-family:Georgia,serif;font-size:42px;line-height:1;display:block}
+  .ring .val span{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .verdict{font-family:Georgia,serif;font-size:24px;margin:0 0 6px}
+  .rescard p.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 26px}
+  .stat{background:#FBF5EC;border:1px solid #F0E4D4;border-radius:15px;padding:13px 10px}
+  .stat b{display:block;font-size:21px;font-variant-numeric:tabular-nums}
+  .stat span{font-size:11.5px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+  .section-t{font-family:Georgia,serif;font-size:18px;margin:26px 0 12px;text-align:left}
+  .bars{display:grid;gap:11px;text-align:left}
+  .baritem .bl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;color:#4A3A2B}
+  .baritem .bl span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+  .baritem .track{height:8px;border-radius:99px;background:#EFE4D6;overflow:hidden}
+  .baritem .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7FA36B,#5F7F4E);transition:width .6s}
+  .baritem.low .track i{background:linear-gradient(90deg,#D08A6E,#B8402B)}
+
+  .mistakes{display:grid;gap:10px;text-align:left}
+  .mist{background:#FFFBF5;border:1px solid #F0E2D0;border-radius:15px;padding:14px 16px}
+  .mist .mq{font-size:14.5px;font-weight:600;margin-bottom:7px;line-height:1.4}
+  .mist .ma{font-size:13px;line-height:1.55;color:#5C4633}
+  .mist .ma em{color:var(--bad);font-style:normal;text-decoration:line-through}
+  .mist .ma b{color:var(--ok)}
+
+  /* cheat sheet */
+  .cheat{display:grid;gap:16px}
+  .cheat section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:0 10px 26px -24px rgba(60,35,20,.6)}
+  .cheat h3{font-family:Georgia,serif;font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  .cheat h3 i{font-style:normal;font-size:15px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:1.5px solid var(--line);font-weight:700}
+  td{padding:7px 8px;border-bottom:1px solid #F4EBDF;vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .note{font-size:13px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+  .flag{display:inline-block;background:var(--bad-soft);color:var(--bad);border-radius:7px;padding:2px 8px;font-size:12px;font-weight:700}
+
+  footer.foot{text-align:center;font-size:12px;color:#A08D7B;margin-top:26px}
+  .link{background:none;border:0;font:inherit;color:var(--muted);cursor:pointer;padding:6px 2px;font-size:13px}
+  .link:hover{color:var(--accent)}
+  [hidden]{display:none !important}
+
+  @media (max-width:640px){
+    .app{padding:16px 12px 56px}
+    .hero{padding:24px 18px;border-radius:20px}
+    .hero h2{font-size:29px}
+    .modes{grid-template-columns:1fr}
+    .qcard{padding:20px 17px 18px;border-radius:19px}
+    .qtext{font-size:21px}
+    .option{font-size:14.5px;padding:12px 13px}
+    .stats{grid-template-columns:1fr 1fr}
+    .brand h1{font-size:16px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">☕</div>
+      <div>
+        <h1>Coffee Combo · бариста</h1>
+        <p>Подготовка к аттестации</p>
+      </div>
+    </div>
+    <button class="link" id="btn-cheat-top">Шпаргалка</button>
+  </header>
+
+  <!-- ===== START ===== -->
+  <section class="screen active" id="screen-start">
+    <div class="hero">
+      <div class="kicker">Тренажёр по техкартам</div>
+      <h2>Экзамен бариста</h2>
+      <p class="lead">231 вопросов по техкартам, мануалу и срокам хранения.
+      На каждом вопросе есть подсказка — она не отнимает баллы, но помогает вспомнить, а не угадать.
+      После ответа сразу показывается разбор.</p>
+
+      <div class="modes">
+        <button class="mode sel" data-mode="exam">
+          <span class="tick">✓</span>
+          <b>Экзамен</b>
+          <span>Случайные вопросы из всех тем. Строгий режим: подсказки доступны, но фиксируются.</span>
+        </button>
+        <button class="mode" data-mode="topic">
+          <span class="tick">✓</span>
+          <b>По темам</b>
+          <span>Выбери разделы — и учи только их. Удобно перед сменой.</span>
+        </button>
+        <button class="mode" data-mode="grams">
+          <span class="tick">✓</span>
+          <b>Граммовки</b>
+          <span>Только цифры: сколько грамм, миллилитров и шотов в каждом напитке.</span>
+        </button>
+      </div>
+
+      <p class="quiet" id="grams-note" hidden style="margin:-8px 0 16px"></p>
+
+      <div class="field" id="field-grams" hidden>
+        <label>Что тренировать</label>
+        <div class="chips" id="grams-groups">
+          <button class="chipbtn on" data-grp="all">Все</button>
+          <button class="chipbtn" data-grp="classic">Классика</button>
+          <button class="chipbtn" data-grp="author">Авторские</button>
+          <button class="chipbtn" data-grp="cold">Холодные и чай</button>
+        </div>
+      </div>
+
+      <div class="field" id="field-length">
+        <label>Сколько вопросов</label>
+        <div class="chips" id="length-chips">
+          <button class="chipbtn" data-len="20">20 — быстро</button>
+          <button class="chipbtn on" data-len="35">35 — стандарт</button>
+          <button class="chipbtn" data-len="0">Все 231</button>
+        </div>
+      </div>
+
+      <div class="field" id="field-topics" hidden>
+        <label>Разделы</label>
+        <div class="chips" id="topic-chips"></div>
+        <div class="quiet" style="margin-top:8px">Ничего не выбрано — значит, будут все разделы.</div>
+      </div>
+
+      <div class="row" style="margin-top:22px">
+        <button class="btn primary" id="btn-start">Начать экзамен</button>
+        <button class="btn ghost" id="btn-weak" hidden>Слабые места</button>
+        <button class="btn ghost" id="btn-cheat">Сначала шпаргалка</button>
+      </div>
+      <p class="quiet" style="margin:16px 0 0">Лучший результат: <span id="best-score">—</span></p>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section class="screen" id="screen-quiz">
+    <div class="quiz-top">
+      <button class="link" id="btn-quit">← выйти</button>
+      <div class="counter">Вопрос <b id="q-pos">1</b> из <span id="q-total">35</span></div>
+    </div>
+    <div class="bar"><i id="q-bar"></i></div>
+
+    <article class="qcard">
+      <div class="qhead">
+        <span class="chip" id="q-cat">Эспрессо</span>
+        <button class="hintbtn" id="btn-hint">💡 Подсказка</button>
+      </div>
+      <div class="prevnote" id="q-prev" hidden></div>
+      <h2 class="qtext" id="q-text"></h2>
+      <div class="options" id="q-options"></div>
+      <div class="hintbox" id="q-hint" hidden></div>
+      <div class="feedback" id="q-feedback" hidden></div>
+      <div class="qactions">
+        <button class="btn primary" id="btn-check" disabled>Проверить</button>
+        <button class="btn primary" id="btn-next" hidden>Далее →</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== RESULT ===== -->
+  <section class="screen" id="screen-result">
+    <div class="rescard">
+      <div class="ring">
+        <svg width="172" height="172" viewBox="0 0 172 172">
+          <circle cx="86" cy="86" r="70" fill="none" stroke="#EFE4D6" stroke-width="13"></circle>
+          <circle id="ring-fg" cx="86" cy="86" r="70" fill="none" stroke="#5F7F4E" stroke-width="13"
+                  stroke-linecap="round" stroke-dasharray="439.8" stroke-dashoffset="439.8"></circle>
+        </svg>
+        <div class="val"><div><b id="res-pct">0%</b><span>результат</span></div></div>
+      </div>
+      <h2 class="verdict" id="res-verdict">—</h2>
+      <p class="sub" id="res-sub">—</p>
+
+      <div class="stats">
+        <div class="stat"><b id="res-correct">0</b><span>верно</span></div>
+        <div class="stat"><b id="res-wrong">0</b><span>ошибок</span></div>
+        <div class="stat"><b id="res-time">0:00</b><span>время</span></div>
+      </div>
+
+      <h3 class="section-t">По разделам</h3>
+      <div class="bars" id="res-bars"></div>
+
+      <div id="res-mistakes-wrap" hidden>
+        <h3 class="section-t">Разбор ошибок</h3>
+        <div class="mistakes" id="res-mistakes"></div>
+      </div>
+
+      <div class="row" style="margin-top:26px;justify-content:center">
+        <button class="btn primary" id="btn-retry-wrong" hidden>Проработать ошибки</button>
+        <button class="btn ghost" id="btn-again">Новый экзамен</button>
+        <button class="btn ghost" id="btn-cheat-res">Шпаргалка</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHEAT SHEET ===== -->
+  <section class="screen" id="screen-cheat">
+    <div class="quiz-top" style="margin-bottom:16px">
+      <button class="link" id="btn-back">← назад</button>
+      <div class="quiet">Шпаргалка</div>
+    </div>
+
+    <div class="cheat">
+      <section>
+        <h3><i>⚙️</i> Эспрессо — база</h3>
+        <table>
+          <tr><th>Шотов</th><th>Холдер</th><th>Молотый кофе</th><th>Время</th><th>Выход</th></tr>
+          <tr><td class="n">1</td><td>2/1–1 пит.</td><td class="n">17,5–18,5 г</td><td class="n">25–29 сек</td><td class="n">32–39 г</td></tr>
+          <tr><td class="n">2</td><td>2-й</td><td class="n">17,5–18,5 г</td><td class="n">25–29 сек</td><td class="n">32–39 г</td></tr>
+          <tr><td class="n">3</td><td>2+1</td><td colspan="3" rowspan="1" style="color:#7C6A5A">давление 9 атм · крема на поверхности</td></tr>
+          <tr><td class="n">4</td><td>2+2</td><td colspan="3" style="color:#7C6A5A">подача: стакан воды + маленькая ложка</td></tr>
+          <tr><td class="n">5</td><td>2+2+1</td><td colspan="3" style="color:#7C6A5A">двойной эспрессо — 32–40 г по техкарте</td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h3><i>🍯</i> Сироп</h3>
+        <table>
+          <tr><th>Объём стакана</th><th>Сироп</th></tr>
+          <tr><td class="n">250 мл</td><td class="n">15 мл</td></tr>
+          <tr><td class="n">350 мл</td><td class="n">25 мл</td></tr>
+          <tr><td class="n">450 мл</td><td class="n">30 мл</td></tr>
+          <tr><td class="n">650 мл</td><td class="n">35 мл</td></tr>
+        </table>
+      </section>
+
+            <section>
+        <h3><i>☕</i> Горячие напитки — все объёмы</h3>
+        <table>
+          <tr><th>Напиток</th><th>Объёмы</th><th>Эспрессо</th><th>Молоко / вода / прочее</th></tr>
+          <tr><td>Капучино</td><td class="n">250 / 350 / 450 / 650</td><td class="n">1 / 2 / 3 / 4</td><td class="n">молоко 190 / 250 / 310 / 420 мл</td></tr>
+          <tr><td>Латте</td><td class="n">350 / 450 / 650</td><td class="n">1 / 2 / 3</td><td class="n">молоко 260 / 330 / 440 мл</td></tr>
+          <tr><td>Флэт уайт</td><td class="n">250 / 350 / 450 / 650</td><td class="n">2 / 3 / 4 / 5</td><td class="n">молоко 190 / 250 / 300 / 400 мл</td></tr>
+          <tr><td>Американо</td><td class="n">250 / 350 / 450 / 650</td><td class="n">2 / 3 / 4 / 5</td><td class="n">вода 180 / 250 / 340 / 450 мл</td></tr>
+          <tr><td>Гранатовый американо</td><td class="n">250 / 350 / 450 / 650</td><td class="n">2 / 3 / 4 / 5</td><td class="n">гранатовый сок 190 / 270 / 340 / 450 мл</td></tr>
+          <tr><td>Какао</td><td class="n">250 / 350 / 450 / 650</td><td class="n">—</td><td class="n">какао 15 / 20 / 30 / 40 г · молоко 190 / 260 / 320 / 440 мл</td></tr>
+          <tr><td>Какао без сахара</td><td class="n">250 / 350 / 450 / 650</td><td class="n">—</td><td class="n">какао 7,5 / 10 / 15 / 20 г · молоко как у какао</td></tr>
+          <tr><td>Мокачино</td><td class="n">250 / 350 / 450 / 650</td><td class="n">1 / 2 / 3 / 4</td><td class="n">какао 8 / 12 / 15 / 20 г · молоко 190 / 200 / 300 / 400 мл</td></tr>
+          <tr><td>Матча</td><td class="n">350 / 450 / 650</td><td class="n">—</td><td class="n">матча 3 / 4 / 5 г · молоко 250 / 330 / 450 мл</td></tr>
+          <tr><td>Матча латте</td><td class="n">350 / 450 / 650</td><td class="n">—</td><td class="n">Air Matcha 2,5 / 3 / 3,5 г · вода 40 / 60 / 80 мл · молоко 250 / 300 / 370 мл</td></tr>
+          <tr><td>Горячий шоколад</td><td class="n">250 / 350</td><td class="n">—</td><td class="n">смесь 30 / 40 г · молоко 190 / 250 мл</td></tr>
+          <tr><td>Капучино с мороженым</td><td class="n">250 / 350 / 450 / 650</td><td class="n">1 / 2 / 3 / 4</td><td class="n">мороженое 60 / 90 / 120 / 150 г · молоко 150 / 200 / 250 / 300 мл</td></tr>
+          <tr><td>Халва кофе</td><td class="n">350 / 450 / 650</td><td class="n">2 / 3 / 4</td><td class="n">молоко 200 / 250 / 300 мл · халва 50 / 70 / 100 г</td></tr>
+        </table>
+        <p class="note">Температура молока 60–65 °C. Пена: капучино до 2 см, латте до 1 см. Рисунок на капучино и латте — <b>всегда</b>.</p>
+      </section>
+
+            <section>
+        <h3><i>🍮</i> Раф классический — все объёмы</h3>
+        <table>
+          <tr><th>Объём</th><th>Эспрессо</th><th>Молоко</th><th>Сливки</th><th>Сироп</th></tr>
+          <tr><td class="n">350 мл</td><td class="n">1</td><td class="n">110 мл</td><td class="n">110 мл</td><td class="n">20 мл</td></tr>
+          <tr><td class="n">450 мл</td><td class="n">2</td><td class="n">140 мл</td><td class="n">140 мл</td><td class="n">30 мл</td></tr>
+          <tr><td class="n">650 мл</td><td class="n">3</td><td class="n">200 мл</td><td class="n">200 мл</td><td class="n">40 мл</td></tr>
+        </table>
+        <p class="note">Текстура — как у подтаявшего мороженого. Взбиваем до 60–65 °C, пена до 1,5 см.</p>
+      </section>
+
+                  <section>
+        <h3><i>✨</i> Авторские напитки — все объёмы</h3>
+        <table>
+          <tr><th>Напиток</th><th>Состав на 350 / 450 / 650 мл</th></tr>
+          <tr><td>Раф Тирамису</td><td>молоко 120/140/180 + сливки 120/140/180 + сироп шок. печенье 15/20/30 + кордиал кофейный ликёр 15/20/30 + посыпка 5</td></tr>
+          <tr><td>Раф урбеч</td><td>молоко 120/140/180 + сливки 120/140/180 + урбеч 20/30/40 + сироп ваниль 10/15/20</td></tr>
+          <tr><td>Раф пряная тыква</td><td>молоко 220/290/370 + смесь пряная тыква 15/20/25 + сироп карамель 15/20/25 + взбитые сливки 20/35/20</td></tr>
+          <tr><td>Раф абрикосовый ликёр</td><td>молоко 110/140/170 + сливки 110/140/170 + сироп амаретто 20/25/30 + кордиал 15/15/20 + взбитые сливки 20/20/35</td></tr>
+          <tr><td>Тёплый бамбл «Согревающая вишня»</td><td>вишнёвый сок 260/300/380 + эспрессо 1/2/3 + сироп вишня-вино-шоколад 10/20/25 + грейпфрут 15 + корица 2</td></tr>
+          <tr><td>Тёплый бамбл «Медово-карамельный»</td><td>апельсиновый сок 250/300/400 + эспрессо 1/2/3 + сироп мёд-яблоко-карамель 10/15/30 + апельсин 15 + корица 1</td></tr>
+          <tr><td>Латте черника</td><td>молоко 260/320/400 + эспрессо 1/2/3 + сироп ежевика 5/10/15 + смесь черника 20/30/40 + специя смородина 2</td></tr>
+          <tr><td>Латте вишня-миндаль</td><td>молоко 260/320/400 + эспрессо 1/2/3 + смесь миндаль-вишня 20/30/40 + сироп вишня 10/10/20 + вишня 2</td></tr>
+          <tr><td>Матча черника / дикая клубника / крыжовник-яблоко</td><td>молоко 260/320/400 + смесь 20/30/40 + посыпка 2</td></tr>
+          <tr><td>Аффогато поп-арт</td><td>мороженое 100 + эспрессо 1 + топпинг ваниль 15 + сироп попкорн 15 + попкорн 15</td></tr>
+        </table>
+        <p class="note">Авторские рафы и латте на 375 / 650 мл:</p>
+        <table>
+          <tr><th>Напиток</th><th>Состав на 375 / 650 мл</th></tr>
+          <tr><td>Раф острый-медовый</td><td>эспрессо 45/60 + сироп 20/40 + сливки 110/200 + молоко 110/200 + грильяж</td></tr>
+          <tr><td>Раф азиатские специи с кокосом</td><td>эспрессо 45/60 + сироп 20/40 + сливки 110/200 + молоко 110/200 + пряник</td></tr>
+          <tr><td>Раф земляничный с цитрусовым перцем</td><td>эспрессо 45/60 + сироп 20/40 + ваниль 5/10 + сливки 210/380</td></tr>
+          <tr><td>Латте жареные орехи со сливочным ликером</td><td>эспрессо 30/45 + молоко 250/420 + сироп 30/45 + фундук</td></tr>
+          <tr><td>Латте кокосовая сгущёнка</td><td>эспрессо 30/45 + молоко 250/420 + сироп 30/45</td></tr>
+          <tr><td>Латте груша-жасмин-белый шоколад</td><td>эспрессо 30/45 + сироп 30/45 + молоко 250/420</td></tr>
+          <tr><td>Американо вишня-вино-шоколад</td><td>эспрессо 60/120 + сироп 25/50 + вода 280/460</td></tr>
+        </table>
+        <p class="note">Бамблы взбивают в питчере, украшают долькой цитруса и корицей. Авторские рафы и латте — до 70–80 °C.</p>
+      </section>
+
+            
+
+            
+
+      <section>
+        <h3><i>🧊</i> Холодные и бабл</h3>
+        <table>
+          <tr><th>Что</th><th>Ключевое правило</th></tr>
+          <tr><td>Бабл латте / бабл матча</td><td>молоко и сливки взбивать <b>не разогревая</b>; подавать слоями, не перемешивая</td></tr>
+          <tr><td>Айс латте / фраппучино</td><td>молоко взбить холодным до пены, потом лёд и остальное</td></tr>
+          <tr><td>Эспрессо тоник 500</td><td>1 банка тоника 330 мл + 3 шота эспрессо, слоем, не перемешивать</td></tr>
+          <tr><td>Айс латте 500</td><td>молоко 200 мл, эспрессо 2, сливки 50</td></tr>
+          <tr><td>Клубничный санрайс</td><td>лёд, сок, сироп — подавать не перемешивая</td></tr>
+          <tr><td>Бабл меню (300 / 500)</td><td>боллы 60 / 100 г, сок или вода 150 / 300 мл, эспрессо 2–4 шота</td></tr>
+          <tr><td>Айс меню (300 / 500)</td><td>молоко или сок 130–150 / 200–300 мл, эспрессо 1–4</td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h3><i>🍵</i> Чай и лимонады</h3>
+        <table>
+          <tr><th>Напиток</th><th>Технология</th></tr>
+          <tr><td>Ягодный чай 350 / 450 / 650</td><td>пюре 60 / 90 / 120 г + горячая вода 250 / 300 / 390 мл — смешать и перемешать</td></tr>
+          <tr><td>Глинтвейн</td><td>все ингредиенты в питчер, разогреть на капучинаторе до 80 °C</td></tr>
+          <tr><td>Протеиновый коктейль</td><td>миксер, высокая скорость, 30–60 секунд</td></tr>
+          <tr><td>Голубая лагуна</td><td>лёд, спрайт, Блю Курасао + банан + лайм</td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h3><i>📦</i> Сроки после разморозки</h3>
+        <table>
+          <tr><th>Позиция</th><th>Срок</th></tr>
+          <tr><td>Маффины, донаты, эклеры</td><td class="n">3 дня</td></tr>
+          <tr><td>Торты / чизкейки в ассортименте</td><td class="n">3–4 суток</td></tr>
+          <tr><td>Тарталетка в ассортименте</td><td class="n">2 дня</td></tr>
+          <tr><td>Выпечка (круассаны, улитки)</td><td class="n">2 дня</td></tr>
+          <tr><td>Кукисы Fantasy (шоколадное / овсяное)</td><td class="n">5 дней</td></tr>
+          <tr><td>Макаруны</td><td class="n">14 дней</td></tr>
+          <tr><td>Орешки / трубочки со сгущёнкой, шоколадом</td><td class="n">30 дней</td></tr>
+        </table>
+      </section>
+    </div>
+  </section>
+
+  <footer class="foot">Внутренний тренажёр · данные из техкарт Coffee Combo</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var BANK = [
+    {cat:"Эспрессо", type:"single", q:"Сколько молотого кофе идёт на двойной эспрессо?",
+     o:["14–15 г","17,5–18,5 г","20–22 г","25–27 г"], a:1,
+     h1:"Двойной шот — это меньше 20 г, но точно больше 15. Диапазон шириной ровно в один грамм.",
+     h2:"Разброс ровно в 1 грамм: семнадцать с половиной — восемнадцать с половиной.",
+     ex:"Дозировка 17,5–18,5 г. От неё зависят и время пролива, и выход."},
+
+    {cat:"Эспрессо", type:"single", q:"Сколько времени должен выливаться шот?",
+     o:["15–19 сек","25–29 сек","30–35 сек","40–45 сек"], a:1,
+     h1:"Норма между 20 и 30 секундами: короче — недолив и кислинка, дольше — горечь.",
+     h2:"Меньше 25 — недолив и кислинка, больше 29 — горечь.",
+     ex:"25–29 секунд при выходе 32–39 г."},
+
+    {cat:"Эспрессо", type:"single", q:"Какой выход у двойного эспрессо?",
+     o:["18–24 г","25–31 г","32–39 г","45–50 г"], a:2,
+     h1:"Вес готового шота примерно вдвое больше сухой дозы: 2 умножить на 18 примерно 36 г.",
+     h2:"Диапазон начинается с 32, заканчивается 39 (по техкарте допускают до 40).",
+     ex:"32–39 г по сводной таблице, 32–40 г по техкарте — это один и тот же диапазон."},
+
+    {cat:"Эспрессо", type:"single", q:"Под каким давлением готовится эспрессо?",
+     o:["3 атмосферы","6 атмосфер","9 атмосфер","15 атмосфер"], a:2,
+     h1:"Стандарт — почти 10 атмосфер, но не 10.",
+     h2:"Девятка. Именно из-за неё появляется крема.",
+     ex:"9 атмосфер — стандарт эспрессо-машины."},
+
+    {cat:"Эспрессо", type:"single", q:"Как называется пенка на поверхности эспрессо?",
+     o:["Крема","Пенка латте","Тирамису","Флэт"], a:0,
+     h1:"Итальянское слово, начинается на «кр», означает «сливки».",
+     h2:"К-Р-Е-М-А.",
+     ex:"Крема — плотная пенка из масел и углекислого газа. Признак свежего шота."},
+
+    {cat:"Эспрессо", type:"single", q:"Эспрессо №3 — какой холдер?",
+     o:["2/1–1 пит.","2-й","2+1","2+2"], a:2,
+     h1:"№3 — это два двойных пролива плюс один одинарный.",
+     h2:"2+1. А №4 — 2+2, №5 — 2+2+1.",
+     ex:"№3 = 2+1."},
+
+    {cat:"Эспрессо", type:"single", q:"Эспрессо №4 — какой холдер?",
+     o:["2/1–1 пит.","2-й","2+1","2+2"], a:3,
+     h1:"№4 — два двойных пролива, без добавок.",
+     h2:"2+2.",
+     ex:"№4 = 2+2."},
+
+    {cat:"Эспрессо", type:"single", q:"Эспрессо №5 — какой холдер?",
+     o:["2+1","2+2","2+2+1","3+2"], a:2,
+     h1:"№5 — самый большой: два двойных и один одинарный.",
+     h2:"2+2+1.",
+     ex:"№5 = 2+2+1."},
+
+    {cat:"Эспрессо", type:"single", q:"Эспрессо №1 — какой холдер?",
+     o:["2/1–1 пит.","2-й","2+1","2+2"], a:0,
+     h1:"Первый шот делают на первой группе — отсюда запись с «пит.».",
+     h2:"2/1–1 пит.",
+     ex:"№1 = 2/1–1 пит., №2 = 2-й."},
+
+    {cat:"Эспрессо", type:"single", q:"С чем подаётся двойной эспрессо?",
+     o:["С ложкой и стаканом воды","С молоком","С сиропом","С круассаном"], a:0,
+     h1:"Крепкий кофе подают не только с ложкой, но и с водой.",
+     h2:"Вода + маленькая ложка. Больше ничего.",
+     ex:"Подача: стакан воды и маленькая ложка."},
+
+    {cat:"Пропорции", type:"single", q:"Сколько сиропа на стакан 350 мл?",
+     o:["15 мл","20 мл","25 мл","35 мл"], a:2,
+     h1:"Шкала: 250 это 15, 450 это 30. 350 — ровно между ними.",
+     h2:"250 → 15, 350 → 25, 450 → 30, 650 → 35.",
+     ex:"350 мл — 25 мл сиропа."},
+
+    {cat:"Пропорции", type:"single", q:"Сколько сиропа на стакан 650 мл?",
+     o:["20 мл","25 мл","30 мл","35 мл"], a:3,
+     h1:"Чем больше стакан, тем больше сиропа. Самый большой — … мл.",
+     h2:"Чем больше стакан, тем больше сиропа: 650 → 35.",
+     ex:"650 мл — 35 мл сиропа."},
+
+    {cat:"Пропорции", type:"single", q:"Сколько сиропа на стакан 250 мл?",
+     o:["10 мл","15 мл","20 мл","25 мл"], a:1,
+     h1:"Самый маленький стакан — самый маленький сироп, … мл.",
+     h2:"250 → 15.",
+     ex:"250 мл — 15 мл сиропа."},
+
+    {cat:"Пропорции", type:"single", q:"Сколько сиропа на стакан 450 мл?",
+     o:["25 мл","30 мл","35 мл","40 мл"], a:1,
+     h1:"450 стоит между 350 (25 мл) и 650 (35 мл).",
+     h2:"450 → 30.",
+     ex:"450 мл — 30 мл сиропа."},
+
+    {cat:"Горячие напитки", type:"single", q:"Капучино 250 мл — сколько молока?",
+     o:["150 мл","190 мл","250 мл","310 мл"], a:1,
+     h1:"Шкала капучино: … / 250 / 310 / 420 на 250 / 350 / 450 / 650.",
+     h2:"190 / 250 / 310 / 420 — по объёмам 250 / 350 / 450 / 650.",
+     ex:"250 мл капучино — 190 мл молока."},
+
+    {cat:"Горячие напитки", type:"single", q:"Капучино 450 мл — сколько молока?",
+     o:["250 мл","260 мл","310 мл","370 мл"], a:2,
+     h1:"Шкала капучино: 190 / 250 / … / 420 на 250 / 350 / 450 / 650.",
+     h2:"310 мл.",
+     ex:"450 мл капучино — 310 мл молока."},
+
+    {cat:"Горячие напитки", type:"single", q:"Капучино 650 мл — сколько молока?",
+     o:["310 мл","370 мл","420 мл","440 мл"], a:2,
+     h1:"Самый большой объём капучино — последняя ступень шкалы молока.",
+     h2:"420 мл.",
+     ex:"650 мл капучино — 420 мл молока."},
+
+    {cat:"Горячие напитки", type:"single", q:"Капучино 350 мл — сколько шотов эспрессо?",
+     o:["1","2","3","4"], a:1,
+     h1:"Шоты растут вместе с объёмом: 1 / … / 3 / 4.",
+     h2:"Для 350 мл — два шота.",
+     ex:"350 мл — 2 шота, 450 — 3, 650 — 4."},
+
+    {cat:"Горячие напитки", type:"single", q:"Латте 350 мл — сколько молока?",
+     o:["190 мл","220 мл","260 мл","330 мл"], a:2,
+     h1:"Шкала латте: … / 330 / 440 на 350 / 450 / 650.",
+     h2:"260 / 330 / 440.",
+     ex:"350 мл латте — 260 мл молока."},
+
+    {cat:"Горячие напитки", type:"single", q:"Латте 650 мл — сколько молока?",
+     o:["330 мл","390 мл","420 мл","440 мл"], a:3,
+     h1:"Латте — самый большой объём, значит и молока больше всего.",
+     h2:"440 мл.",
+     ex:"650 мл латте — 440 мл молока."},
+
+    {cat:"Горячие напитки", type:"single", q:"Флэт уайт 250 мл — сколько молока?",
+     o:["150 мл","190 мл","250 мл","300 мл"], a:1,
+     h1:"Шкала флэта: … / 250 / 300 / 400 на 250 / 350 / 450 / 650.",
+     h2:"190 мл.",
+     ex:"Флэт уайт 250 мл — 190 мл молока и 2 шота."},
+
+    {cat:"Горячие напитки", type:"tf", q:"Рисунок на капучино и латте обязателен всегда.",
+     o:["Верно","Неверно"], a:0,
+     h1:"В мануале это правило выделено капсом и повторено дважды — без исключений.",
+     h2:"«ВАЖНО! Рисунок должен присутствовать ВСЕГДА».",
+     ex:"Мы готовим «мокрым» способом: сверху рисунок, а не чистая белая пенка."},
+
+    {cat:"Горячие напитки", type:"single", q:"Латте макиато — что вливается первым?",
+     o:["Сначала эспрессо, сверху молоко","Сначала молоко, сверху эспрессо","Одновременно","Сначала сироп"], a:1,
+     h1:"Макиато — это «пятно»: молоко уже в чашке, кофе ложится сверху пятном.",
+     h2:"Сначала молоко, потом эспрессо. Поэтому вкус слабее.",
+     ex:"Сначала молоко, сверху эспрессо — напиток получается слабее классического латте."},
+
+    {cat:"Горячие напитки", type:"single", q:"Американо 350 мл — сколько воды?",
+     o:["180 мл","250 мл","260 мл","340 мл"], a:1,
+     h1:"Шкала воды: 180 / … / 340 / 450 на … / 350 / 450 / 650.",
+     h2:"Вода 180 / 250 / 340 / 450 по объёмам 250 / 350 / 450 / 650.",
+     ex:"350 мл американо — 250 мл воды и 3 шота."},
+
+    {cat:"Горячие напитки", type:"single", q:"В каком порядке готовят американо?",
+     o:["Эспрессо, потом вода","Вода, потом эспрессо","Молоко, потом эспрессо","Сироп, вода, эспрессо"], a:1,
+     h1:"Если налить эспрессо первым, вода разрушит крему. Сделай наоборот.",
+     h2:"Вода первая — так сохраняется крема.",
+     ex:"Сначала горячая вода, сверху эспрессо."},
+
+    {cat:"Горячие напитки", type:"single", q:"Какао 350 мл — сколько молока?",
+     o:["190 мл","260 мл","320 мл","370 мл"], a:1,
+     h1:"Молочная шкала какао: 190 / … / 320 / 440.",
+     h2:"190 / 260 / 320 / 440.",
+     ex:"350 мл какао — 260 мл молока."},
+
+    {cat:"Горячие напитки", type:"single", q:"Какао 250 мл — сколько какао?",
+     o:["5 г","8 г","15 г","20 г"], a:2,
+     h1:"Какао: … / 20 / 30 / 40 г на 250 / 350 / 450 / 650.",
+     h2:"Для 250 мл — 15 грамм.",
+     ex:"250 мл — 15 г какао, 650 мл — 40 г."},
+
+    {cat:"Горячие напитки", type:"single", q:"Мокачино 350 мл — сколько какао?",
+     o:["8 г","12 г","15 г","20 г"], a:1,
+     h1:"Мокачино: 8 / … / 15 / 20 г какао.",
+     h2:"Для 350 мл — 12 грамм.",
+     ex:"350 мл — 12 г какао, 650 мл — 20 г."},
+
+    {cat:"Горячие напитки", type:"single", q:"Капучино с мороженым — какой порядок?",
+     o:["Мороженое → взбитое молоко → эспрессо","Эспрессо → мороженое → молоко","Молоко → эспрессо → мороженое","Всё сразу в блендер"], a:0,
+     h1:"Мороженое кладут первым, эспрессо — последним, чтобы оно не растаяло.",
+     h2:"Мороженое внизу, эспрессо последним.",
+     ex:"Мороженое → молоко → эспрессо сверху."},
+
+    {cat:"Горячие напитки", type:"single", q:"Халва кофе — чем готовим?",
+     o:["Сразу в питчере","Сначала блендер 20–30 сек, потом питчер","Только в шейкере","В стакане ложкой"], a:1,
+     h1:"Твёрдую халву венчиком не размешать — её сначала нужно измельчить.",
+     h2:"Блендер 20–30 секунд, затем питчер и капучинатор до 60–65 °C.",
+     ex:"Сначала блендер 20–30 сек, потом перелить в питчер и взбить до 60–65 °C."},
+
+    {cat:"Раф", type:"single", q:"Раф классический 350 мл — сколько молока и сливок?",
+     o:["110 и 110 мл","120 и 110 мл","140 и 140 мл","150 и 100 мл"], a:0,
+     h1:"Основа рафа — поровну молока и сливок, по … мл.",
+     h2:"Поровну: 110 молока и 110 сливок.",
+     ex:"110 мл молока + 110 мл сливок + 20 мл сиропа ваниль."},
+
+    {cat:"Раф", type:"single", q:"Раф классический 650 мл — сколько сиропа ваниль?",
+     o:["20 мл","30 мл","35 мл","40 мл"], a:3,
+     h1:"Сироп ваниль: 20 / 30 / … на 350 / 450 / 650.",
+     h2:"15 / 25 / 40 — по объёмам 350 / 450 / 650.",
+     ex:"Для 650 мл — 40 мл сиропа ваниль."},
+
+    {cat:"Раф", type:"single", q:"Какая текстура у рафа?",
+     o:["Плотная, как эспрессо","Как у подтаявшего мороженого","Жидкая, как американо","Сухая пена, как у капучино"], a:1,
+     h1:"Напиток должен напоминать десерт, который начал таять.",
+     h2:"Подтаявшее мороженое.",
+     ex:"Воздушный десертный напиток с текстурой подтаявшего мороженого."},
+
+    {cat:"Авторские напитки", type:"single", q:"Раф Тирамису 350 мл — сколько сиропа «Шок. печенье»?",
+     o:["10 мл","15 мл","20 мл","30 мл"], a:1,
+     h1:"В составе два акцента: сироп шоколадного печенья и кордиал кофейный ликёр — оба по … мл.",
+     h2:"15 мл сиропа и 15 г кордиала.",
+     ex:"15 мл сиропа шоколадное печенье + 15 г кордиала кофейный ликёр."},
+
+    {cat:"Авторские напитки", type:"single", q:"Раф урбеч 350 мл — сколько урбеча?",
+     o:["10 г","15 г","20 г","30 г"], a:2,
+     h1:"Урбеч — густая паста, её кладут ложкой: … / 30 / 40 г.",
+     h2:"Для 350 мл — 20 г.",
+     ex:"20 г урбеча, 10 мл сиропа ваниль."},
+
+    {cat:"Авторские напитки", type:"single", q:"Раф пряная тыква 350 мл — сколько смеси «пряная тыква»?",
+     o:["10 г","15 г","20 г","25 г"], a:1,
+     h1:"Смеси в разы меньше, чем молока: … / 20 / 25 г.",
+     h2:"Для 350 мл — 15 г.",
+     ex:"15 г смеси + 15 мл сиропа карамель."},
+
+    {cat:"Авторские напитки", type:"single", q:"Раф абрикосовый ликёр 350 мл — сколько сиропа амаретто?",
+     o:["10 мл","15 мл","20 мл","30 мл"], a:2,
+     h1:"Сироп амаретто: … / 25 / 30 мл.",
+     h2:"Для 350 мл — 20 мл.",
+     ex:"20 мл сиропа амаретто + 15 г кордиала абрикосовый бурбон."},
+
+    {cat:"Матча", type:"single", q:"Матча латте 350 мл — сколько Air Matcha?",
+     o:["2,5 г","3 г","3,5 г","4 г"], a:0,
+     h1:"Матчи немного: … / 3 / 3,5 г на 350 / 450 / 650.",
+     h2:"Для 350 мл — 2,5 г.",
+     ex:"2,5 г матчи + 40 мл воды + 250 мл молока."},
+
+    {cat:"Матча", type:"single", q:"Матча 450 мл (сводная таблица) — сколько матчи?",
+     o:["2 г","3 г","4 г","5 г"], a:2,
+     h1:"3 / … / 5 г на 350 / 450 / 650.",
+     h2:"Для 450 мл — 4 г.",
+     ex:"350 / 450 / 650 мл → 3 / 4 / 5 г матчи."},
+
+    {cat:"Матча", type:"single", q:"Бабл матча — как подают концентрат матчи?",
+     o:["Перемешать с молоком","Влить слоем и не перемешивать","Взбить с боллами","Залить в блендер"], a:1,
+     h1:"В бабл-меню все напитки собирают слоями и просят не перемешивать.",
+     h2:"Подавать не перемешивая.",
+     ex:"Матчу разводят горячей водой, взбивают венчиком и вливают в стакан слоем. Не перемешивать."},
+
+    {cat:"Матча", type:"single", q:"Айс матча: как взбивают молоко?",
+     o:["Горячим до 60 °C","Не разогревая","До 80 °C","До кипения"], a:1,
+     h1:"Для холодных напитков молоко взбивают холодным, иначе пена осядет.",
+     h2:"НЕ РАЗОГРЕВАЯ — до образования пены.",
+     ex:"Молоко взбивают не разогревая, вливают в лёд, сверху — концентрат матчи слоем."},
+
+    {cat:"Холодные напитки", type:"single", q:"Бабл латте: как взбивают молоко и сливки?",
+     o:["Не разогревая","До 60 °C","До 70 °C","До 80 °C"], a:0,
+     h1:"В бабл-меню это написано капсом: НЕ РАЗОГРЕВАЯ.",
+     h2:"НЕ РАЗОГРЕВАЯ.",
+     ex:"Молоко и сливки взбивают холодными до пены, затем вливают в стакан и наливают эспрессо слоем."},
+
+    {cat:"Холодные напитки", type:"single", q:"Эспрессо тоник 500 мл — сколько тоника и шотов?",
+     o:["1 банка 330 мл + 3 шота","150 мл + 2 шота","300 мл + 2 шота","Половина банки + 3 шота"], a:0,
+     h1:"Одна стандартная банка тоника — … мл, плюс три шота.",
+     h2:"1 банка 330 мл и 3 шота.",
+     ex:"Лёд, 1 банка тоника 330 мл, аккуратно слоем 3 шота эспрессо. Отдавать не перемешивая."},
+
+    {cat:"Холодные напитки", type:"single", q:"Айс латте 500 мл — сколько молока?",
+     o:["130 мл","150 мл","200 мл","250 мл"], a:2,
+     h1:"Молока чуть меньше половины объёма: 130 на 300 и … на 500.",
+     h2:"130 для 300 мл, 200 для 500 мл.",
+     ex:"500 мл: молоко 200, эспрессо 2, сливки 50."},
+
+    {cat:"Холодные напитки", type:"single", q:"Клубничный санрайс подают…",
+     o:["Перемешав","Не перемешивая","С сиропом сверху","С горячей водой"], a:1,
+     h1:"Слои должны остаться слоями — как в бабл-меню.",
+     h2:"«Подавать не перемешивая».",
+     ex:"Лёд, апельсиновый сок, клубничный сироп — и не перемешивать."},
+
+    {cat:"Холодные напитки", type:"single", q:"Фраппучино украшают…",
+     o:["Взбитыми сливками","Кремой","Попкорном","Маршмеллоу"], a:0,
+     h1:"Сверху холодный напиток закрывают тем, что взбили.",
+     h2:"Взбитые сливки сверху.",
+     ex:"Молоко взбить холодным, добавить остальное, украсить взбитыми сливками и шоколадным топпингом."},
+
+    {cat:"Чай и лимонады", type:"single", q:"Глинтвейн разогревают до…",
+     o:["60 °C","70 °C","80 °C","95 °C"], a:2,
+     h1:"Греть нужно сильно, но не до кипения.",
+     h2:"До 80 градусов.",
+     ex:"Все ингредиенты в питчер, разогреть на капучинаторе до 80 °C."},
+
+    {cat:"Чай и лимонады", type:"single", q:"Протеиновый коктейль взбивают…",
+     o:["10–15 секунд","30–60 секунд на высокой скорости","2 минуты","Вручную венчиком"], a:1,
+     h1:"Миксер, высокая скорость — меньше минуты.",
+     h2:"30–60 секунд до однородного состояния.",
+     ex:"Миксер для молочных коктейлей, высокая скорость, 30–60 секунд."},
+
+    {cat:"Сроки годности", type:"single", q:"Срок хранения маффинов, донатов и эклеров после разморозки?",
+     o:["1 сутки","3 дня","5 дней","14 дней"], a:1,
+     h1:"Маффины, донаты и эклеры — первая группа в списке, срок самый короткий.",
+     h2:"Три дня.",
+     ex:"Маффины, донаты, эклеры — 3 дня."},
+
+    {cat:"Сроки годности", type:"single", q:"Срок хранения макарунов?",
+     o:["3 дня","5 дней","14 дней","30 дней"], a:2,
+     h1:"Самое долгое среди кондитерки после орешков — две недели.",
+     h2:"Две недели — 14 дней.",
+     ex:"Макаруны — 14 дней."},
+
+    {cat:"Сроки годности", type:"single", q:"Срок хранения кукисов Fantasy (шоколадное / овсяное)?",
+     o:["2 дня","3 дня","5 дней","14 дней"], a:2,
+     h1:"Печенье живёт дольше выпечки и тарталетки.",
+     h2:"Пять дней.",
+     ex:"Кукисы Fantasy — 5 дней."},
+
+    {cat:"Сроки годности", type:"single", q:"Срок хранения тарталетки в ассортименте?",
+     o:["1 день","2 дня","3 дня","5 дней"], a:1,
+     h1:"Песочная основа сохнет быстро — дольше двух дней не держим.",
+     h2:"Два дня.",
+     ex:"Тарталетка в асс-те — 2 дня."},
+
+    {cat:"Сроки годности", type:"single", q:"Срок хранения орешков и трубочек со сгущёнкой?",
+     o:["3 дня","5 дней","14 дней","30 дней"], a:3,
+     h1:"Самая долгая позиция в списке — целый месяц.",
+     h2:"Тридцать дней.",
+     ex:"Орешки / трубочки со сгущёнкой или шоколадом — 30 дней."},
+
+    {cat:"Сроки годности", type:"single", q:"Срок хранения выпечки (круассаны, улитки)?",
+     o:["1 день","2 дня","3 дня","5 дней"], a:1,
+     h1:"Круассаны и улитки — столько же, сколько тарталетка.",
+     h2:"Два дня.",
+     ex:"Круассаны и улитки — 2 дня."},
+
+    {cat:"Авторские напитки", type:"single", q:"Тёплый бамбл «Согревающая вишня» 350 мл — сколько вишнёвого сока?",
+     o:["200 мл","240 мл","260 мл","300 мл"], a:2,
+     h1:"Сок — основа бамбла, он занимает почти весь стакан.",
+     h2:"260 мл. На 450 — 300, на 650 — 380.",
+     ex:"350 мл: вишнёвый сок 260 мл, эспрессо 1 шот, сироп вишня-вино-шоколад 10 г, слайс грейпфрута, корица."},
+
+    {cat:"Авторские напитки", type:"single", q:"Тёплый бамбл «Медово-карамельный» 350 мл — сколько апельсинового сока?",
+     o:["200 мл","250 мл","300 мл","350 мл"], a:1,
+     h1:"Здесь основа — апельсиновый сок, и его чуть меньше, чем вишнёвого в соседнем бамбле.",
+     h2:"250 мл. На 450 — 300, на 650 — 400.",
+     ex:"350 мл: апельсиновый сок 250 мл, эспрессо 1, сироп мёд-яблоко-карамель 10 г, слайс апельсина, корица."},
+
+    {cat:"Авторские напитки", type:"single", q:"Тёплые бамблы украшают…",
+     o:["Взбитыми сливками","Долькой цитруса и корицей","Шоколадным печеньем","Попкорном"], a:1,
+     h1:"В составе каждого бамбла есть слайс и корица.",
+     h2:"Слайс апельсина или грейпфрута плюс корица.",
+     ex:"Украшение — долька цитруса (апельсин или грейпфрут) и корица."},
+
+    {cat:"Авторские напитки", type:"single", q:"Латте черника 350 мл — сколько сиропа ежевика WTS?",
+     o:["5 мл","10 мл","15 мл","20 мл"], a:0,
+     h1:"Сиропа здесь меньше, чем в обычном латте: вкус даёт смесь, а не сироп.",
+     h2:"5 мл. На 450 — 10, на 650 — 15.",
+     ex:"350 мл: молоко 260 мл, эспрессо 1, сироп ежевика 5 мл, смесь черника 20 г, специя чёрная смородина."},
+
+    {cat:"Авторские напитки", type:"single", q:"Латте вишня-миндаль 350 мл — сколько смеси миндаль-вишня?",
+     o:["10 г","15 г","20 г","30 г"], a:2,
+     h1:"Смеси столько же, сколько в других авторских латте на 350 мл.",
+     h2:"20 г. На 450 — 30, на 650 — 40.",
+     ex:"350 мл: молоко 260 мл, эспрессо 1, смесь миндаль-вишня 20 г, сироп вишня WTS 10 мл, посыпка вишня."},
+
+    {cat:"Авторские напитки", type:"single", q:"Аффогато поп-арт — сколько мороженого пломбир?",
+     o:["60 г","80 г","100 г","120 г"], a:2,
+     h1:"Это два шарика — примерно по 50 грамм.",
+     h2:"100 г.",
+     ex:"В креманку два шарика мороженого (100 г), эспрессо 1, топпинг ваниль 15 г, сироп попкорн 15 мл, попкорн 15 г."},
+
+    {cat:"Авторские напитки", type:"single", q:"Матча черника 350 мл — сколько матчи голубика?",
+     o:["10 г","15 г","20 г","30 г"], a:2,
+     h1:"Матчи в авторских напитках меньше, чем молока, примерно в 13 раз.",
+     h2:"20 г. На 450 — 30, на 650 — 40.",
+     ex:"350 мл: молоко 260 мл, матча голубика 20 г, посыпка чёрная смородина 2 г."},
+
+    {cat:"Авторские напитки", type:"single", q:"Матча дикая клубника 650 мл — сколько смеси?",
+     o:["20 г","30 г","40 г","50 г"], a:2,
+     h1:"Шкала смеси: 20 / 30 / … на 350 / 450 / 650.",
+     h2:"На 650 мл — 40 г.",
+     ex:"650 мл: молоко 400 мл, смесь дикая клубника 40 г, посыпка малина 2 г."},
+
+    {cat:"Авторские напитки", type:"single", q:"Матча крыжовник-яблоко 450 мл — сколько смеси крыжовник?",
+     o:["20 г","25 г","30 г","40 г"], a:2,
+     h1:"450 мл — средний объём между 350 и 650.",
+     h2:"30 г.",
+     ex:"450 мл: молоко 320 мл, смесь крыжовник 30 г, посыпка яблоко 2 г."},
+
+    {cat:"Авторские напитки", type:"single", q:"Раф острый-медовый 375 мл — сколько эспрессо?",
+     o:["30 мл","45 мл","60 мл","90 мл"], a:1,
+     h1:"В авторских рафах на 375 мл эспрессо больше, чем в классическом на 350.",
+     h2:"45 мл. На 650 — 60 мл.",
+     ex:"375 мл: эспрессо 45 мл, сироп острый-медовый 20, сливки 110, молоко 110, посыпка медовый грильяж."},
+
+    {cat:"Авторские напитки", type:"single", q:"Раф азиатские специи с кокосом 375 мл — сколько молока и сливок?",
+     o:["По 110 мл","По 140 мл","По 90 мл","По 200 мл"], a:0,
+     h1:"Как в классическом рафе на 350 — поровну.",
+     h2:"По 110 мл каждого. На 650 — по 200 мл.",
+     ex:"375 мл: эспрессо 45 мл, сироп азиатские специи с кокосом 20, сливки 110, молоко 110."},
+
+    {cat:"Авторские напитки", type:"single", q:"Раф земляничный с цитрусовым перцем 375 мл — сколько сливок?",
+     o:["110 мл","160 мл","210 мл","250 мл"], a:2,
+     h1:"В этом рафе сливок почти вдвое больше, чем молока, — он самый сливочный.",
+     h2:"210 мл. На 650 — 380 мл.",
+     ex:"375 мл: эспрессо 45 мл, сироп земляника с цитрусовым перцем 20, сироп ваниль 5, сливки 210."},
+
+    {cat:"Авторские напитки", type:"single", q:"До какой температуры взбивают авторские рафы?",
+     o:["50–55 °C","60–65 °C","70–80 °C","85–90 °C"], a:2,
+     h1:"Это выше, чем у классических напитков: в авторских картах указан другой диапазон.",
+     h2:"70–80 °C. У классики — 60–65 °C.",
+     ex:"Авторские рафы (острый-медовый, азиатские специи) взбивают до 70–80 °C."},
+
+    {cat:"Авторские напитки", type:"single", q:"Латте жареные орехи со сливочным ликером 375 мл — сколько эспрессо?",
+     o:["20 мл","30 мл","45 мл","60 мл"], a:1,
+     h1:"В авторских латте эспрессо меньше, чем в авторских рафах.",
+     h2:"30 мл. На 650 — 45 мл.",
+     ex:"375 мл: эспрессо 30 мл, молоко 250, сироп жареные орехи 30, посыпка жареный фундук."},
+
+    {cat:"Авторские напитки", type:"single", q:"Латте кокосовая сгущёнка 375 мл — сколько сиропа?",
+     o:["20 мл","30 мл","45 мл","60 мл"], a:1,
+     h1:"Сиропа столько же, сколько эспрессо в этом латте.",
+     h2:"30 мл. На 650 — 45 мл.",
+     ex:"375 мл: эспрессо 30 мл, молоко 250, сироп кокосовая сгущёнка 30, посыпка специи ванильное мороженое."},
+
+    {cat:"Авторские напитки", type:"single", q:"Латте груша-жасмин-белый шоколад 375 мл — сколько молока?",
+     o:["200 мл","250 мл","330 мл","420 мл"], a:1,
+     h1:"Как во всех авторских латте на 375 мл.",
+     h2:"250 мл. На 650 — 420 мл.",
+     ex:"375 мл: молоко 250, эспрессо 30, сироп груша-жасмин-белый шоколад 30, посыпка шоколадное печенье."},
+
+    {cat:"Авторские напитки", type:"single", q:"Американо вишня-вино-шоколад 375 мл — сколько горячей воды?",
+     o:["180 мл","230 мл","280 мл","340 мл"], a:2,
+     h1:"Воды больше, чем в обычном американо на 350, потому что часть объёма занимает сироп.",
+     h2:"280 мл. На 650 — 460 мл.",
+     ex:"375 мл: эспрессо 60 мл, сироп вишня-вино-шоколад 25, горячая вода 280 мл. Сироп, потом вода, сверху эспрессо."},
+
+    {cat:"Горячие напитки", type:"single", q:"Горячий шоколад 250 мл — сколько смеси для горячего шоколада?",
+     o:["20 г","30 г","40 г","50 г"], a:1,
+     h1:"Смеси кладут в два раза больше, чем какао в какао-напитке на тот же объём.",
+     h2:"30 г. На 350 — 40 г.",
+     ex:"250 мл: смесь 30 г, молоко 190 мл. Молоко нагреть до 50–60 °C, насыпать смесь, перемешать, довести до 90–95 °C."},
+
+    {cat:"Горячие напитки", type:"single", q:"До какой температуры доводят горячий шоколад перед подачей?",
+     o:["60–65 °C","70–80 °C","90–95 °C","Кипячение"], a:2,
+     h1:"Шоколад греют сильнее, чем молоко для капучино.",
+     h2:"90–95 °C.",
+     ex:"Молоко 50–60 °C, смесь, перемешать, затем довести до 90–95 °C и вылить в стакан."},
+
+    {cat:"Горячие напитки", type:"single", q:"Гранатовый американо 450 мл — сколько гранатового сока?",
+     o:["270 мл","300 мл","340 мл","450 мл"], a:2,
+     h1:"Сок 190 / 270 / … / 450 на 250 / 350 / 450 / 650.",
+     h2:"340 мл.",
+     ex:"450 мл: гранатовый сок 340 мл, эспрессо 4. Смешать в питчере, взбить на капучинаторе до 65 °C."},
+
+    {cat:"Холодные напитки", type:"single", q:"Ягодный смузи 500 мл — сколько воды?",
+     o:["190 мл","250 мл","270 мл","300 мл"], a:2,
+     h1:"Воды примерно столько же, сколько ягод вместе.",
+     h2:"270 мл. На 300 — 190 мл.",
+     ex:"500 мл: клубника 80, чёрная смородина 80, вишня 80, вода 270. Взбить в блендере."},
+
+    {cat:"Холодные напитки", type:"single", q:"Смузи банан-клубника 300 мл — сколько банана?",
+     o:["50 мл","70 мл","100 мл","120 мл"], a:1,
+     h1:"Банана и клубники берут поровну.",
+     h2:"70 мл. На 500 — 120 г.",
+     ex:"300 мл: клубника 70, банан 70, вода 130."},
+
+    {cat:"Холодные напитки", type:"single", q:"Пина колада 500 мл — сколько ананасового сока?",
+     o:["150 мл","200 мл","250 мл","300 мл"], a:2,
+     h1:"Сок занимает половину стакана.",
+     h2:"250 мл. На 300 — 150 мл.",
+     ex:"500 мл: ананасовый сок 250, сироп кокос 20, сливки 20, лёд, сверху взбитые сливки 30."},
+
+    {cat:"Холодные напитки", type:"single", q:"Молочный коктейль 500 мл — сколько мороженого?",
+     o:["60 г","80 г","100 г","150 г"], a:2,
+     h1:"Мороженого меньше, чем молока, примерно в три раза.",
+     h2:"100 г. На 300 — 60 г.",
+     ex:"500 мл: мороженое 100 г, молоко 300 мл, топпинг 50 г. Взбить в миксере 30–60 секунд."},
+
+    {cat:"Холодные напитки", type:"single", q:"Голубая лагуна 300 мл — сколько спрайта?",
+     o:["100 мл","150 мл","200 мл","300 мл"], a:1,
+     h1:"Спрайта половина стакана: … на 300 и 300 на 500.",
+     h2:"150 мл. На 500 — 300 мл.",
+     ex:"300 мл: спрайт 150, сироп Блю Курасао 10, сироп банан 5, сироп лайм 10, лёд."},
+
+    {cat:"Холодные напитки", type:"single", q:"Бабл американо 300 мл — сколько воды?",
+     o:["100 мл","150 мл","200 мл","300 мл"], a:1,
+     h1:"Вода занимает половину стакана, остальное — боллы, лёд и эспрессо.",
+     h2:"150 мл. На 500 — 300 мл.",
+     ex:"300 мл: джус боллы 60, вода 150, эспрессо 3. Боллы, лёд, холодная вода, сверху эспрессо."},
+
+    {cat:"Холодные напитки", type:"single", q:"Бабл оранж кофе 500 мл — сколько апельсинового сока?",
+     o:["150 мл","200 мл","250 мл","300 мл"], a:3,
+     h1:"Сока чуть больше половины стакана.",
+     h2:"300 мл. На 300 — 150 мл.",
+     ex:"500 мл: яблочные джус боллы 100, апельсиновый сок 300, эспрессо 4. Подавать не перемешивая."},
+
+    {cat:"Холодные напитки", type:"single", q:"Гранатовый бабл — какие джус-боллы используются?",
+     o:["Шоколадные","Ананасовые","Яблочные","Клубничные"], a:1,
+     h1:"Боллы в этом напитке не шоколадные, хотя чаще всего берут именно их.",
+     h2:"Ананасовые — они же идут в тропический бабл.",
+     ex:"Гранатовый бабл: ананасовые боллы 60/100, гранатовый сок 150/300, эспрессо 2/4."},
+
+    {cat:"Холодные напитки", type:"single", q:"Тропический бабл 300 мл — сколько клубничного сиропа?",
+     o:["5 мл","10 мл","15 мл","20 мл"], a:1,
+     h1:"Сиропа здесь мало — он только подчёркивает вкус сока.",
+     h2:"10 мл. На 500 — 20 мл.",
+     ex:"300 мл: ананасовые боллы 60, апельсиновый сок 150, клубничный сироп 10."},
+
+    {cat:"Холодные напитки", type:"single", q:"Айс гранитас 500 мл — сколько гранатового сока?",
+     o:["150 мл","200 мл","250 мл","300 мл"], a:3,
+     h1:"Сока чуть больше половины стакана.",
+     h2:"300 мл. На 300 — 150 мл.",
+     ex:"500 мл: гранатовый сок 300, эспрессо 3, лёд."},
+
+    {cat:"Холодные напитки", type:"single", q:"Айс американо 500 мл — сколько воды?",
+     o:["150 мл","200 мл","300 мл","350 мл"], a:2,
+     h1:"Воды больше половины стакана, ведь эспрессо здесь всего 3–4 шота.",
+     h2:"300 мл. На 300 — 150 мл.",
+     ex:"500 мл: вода 300, эспрессо 4, лёд."},
+
+    {cat:"Чай и лимонады", type:"single", q:"Ягодный чай 650 мл — сколько пюре?",
+     o:["90 г","100 г","120 г","150 г"], a:2,
+     h1:"Пюре: 60 / 90 / … на 350 / 450 / 650.",
+     h2:"На 650 мл — 120 г.",
+     ex:"650 мл: пюре 120 г, горячая вода 390 мл. Смешать и перемешать."},
+
+    {cat:"Чай и лимонады", type:"single", q:"Ягодный чай 450 мл — сколько горячей воды?",
+     o:["250 мл","300 мл","350 мл","390 мл"], a:1,
+     h1:"Вода: 250 / … / 390 на 350 / 450 / 650.",
+     h2:"На 450 мл — 300 мл.",
+     ex:"450 мл: пюре 90 г, горячая вода 300 мл."},
+
+    {cat:"Чай и лимонады", type:"single", q:"Ягодный чай готовят так:",
+     o:["Ягоды растолочь мадлером и отфильтровать","Смешать пюре с горячей водой и перемешать","Взбить всё в блендере","Настоять 5 минут и процедить"], a:1,
+     h1:"Составы упростили: лишние этапы убрали.",
+     h2:"Просто смешать и перемешать.",
+     ex:"Пюре и горячая вода смешивают и перемешивают. Мадлер и сито больше не нужны."},
+
+    {cat:"Горячие напитки", type:"single", q:"Какао без сахара 450 мл — сколько какао?",
+     o:["10 г","15 г","20 г","30 г"], a:1,
+     h1:"Какао без сахара кладут в два раза меньше, чем обычного.",
+     h2:"Обычное какао на 450 мл — 30 г. Значит, без сахара — 15 г.",
+     ex:"Обычное какао: 15 / 20 / 30 / 40 г. Без сахара — в два раза меньше: 7,5 / 10 / 15 / 20 г на 250 / 350 / 450 / 650."},
+
+    {cat:"Горячие напитки", type:"single", q:"Как готовят какао без сахара?",
+     o:["Какао и молоко взбивают вместе в питчере","Какао в стакан, горячая вода, взбить, затем влить взбитое молоко","Какао заваривают в чайнике и переливают","Какао смешивают с холодным молоком"], a:1,
+     h1:"Порядок отличается от обычного какао: масса готовится прямо в стакане.",
+     h2:"Какао в стакан, немного горячей воды, взбить капучинатором, потом влить взбитое молоко.",
+     ex:"В стакан засыпают какао без сахара, добавляют немного горячей воды и взбивают капучинатором. Отдельно взбивают молоко и вливают в массу с какао."},
+
+    {cat:"Горячие напитки", type:"single", q:"Латте 450 мл — сколько молоко?",
+     o:["330 мл","260 мл","440 мл","495 мл"], a:0,
+     h1:"Шкала Латте: 260 / … / 440 на 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 330 мл.",
+     ex:"Латте 450 мл: молоко 330 мл."},
+
+    {cat:"Горячие напитки", type:"single", q:"Флэт уайт 350 мл — сколько молоко?",
+     o:["250 мл","190 мл","300 мл","400 мл"], a:0,
+     h1:"Шкала Флэт уайт: 190 / … / 300 / 400 на … / 350 / 450 / 650. Твой объём — 350.",
+     h2:"На 350 мл — 250 мл.",
+     ex:"Флэт уайт 350 мл: молоко 250 мл."},
+
+    {cat:"Горячие напитки", type:"single", q:"Флэт уайт 450 мл — сколько молоко?",
+     o:["300 мл","190 мл","250 мл","400 мл"], a:0,
+     h1:"Шкала Флэт уайт: 190 / 250 / … / 400 на 250 / 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 300 мл.",
+     ex:"Флэт уайт 450 мл: молоко 300 мл."},
+
+    {cat:"Горячие напитки", type:"single", q:"Флэт уайт 650 мл — сколько молоко?",
+     o:["400 мл","190 мл","250 мл","300 мл"], a:0,
+     h1:"Шкала Флэт уайт: 190 / 250 / 300 / … на 250 / 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 400 мл.",
+     ex:"Флэт уайт 650 мл: молоко 400 мл."},
+
+    {cat:"Горячие напитки", type:"single", q:"Американо 250 мл — сколько воды?",
+     o:["180 мл","250 мл","340 мл","450 мл"], a:0,
+     h1:"Шкала Американо: … / 250 / 340 / 450 на 250 / 350 / 450 / 650. Твой объём — 250.",
+     h2:"На 250 мл — 180 мл.",
+     ex:"Американо 250 мл: воды 180 мл."},
+
+    {cat:"Горячие напитки", type:"single", q:"Американо 650 мл — сколько воды?",
+     o:["450 мл","180 мл","250 мл","340 мл"], a:0,
+     h1:"Шкала Американо: 180 / 250 / 340 / … на 250 / 350 / … / 650. Твой объём — 650.",
+     h2:"На 650 мл — 450 мл.",
+     ex:"Американо 650 мл: воды 450 мл."},
+
+    {cat:"Горячие напитки", type:"single", q:"Гранатовый американо 250 мл — сколько гранатового сока?",
+     o:["190 мл","270 мл","340 мл","450 мл"], a:0,
+     h1:"Шкала Гранатовый американо: … / 270 / 340 / 450 на 250 / 350 / 450 / 650. Твой объём — 250.",
+     h2:"На 250 мл — 190 мл.",
+     ex:"Гранатовый американо 250 мл: гранатового сока 190 мл."},
+
+    {cat:"Горячие напитки", type:"single", q:"Гранатовый американо 350 мл — сколько гранатового сока?",
+     o:["270 мл","190 мл","340 мл","450 мл"], a:0,
+     h1:"Шкала Гранатовый американо: 190 / … / 340 / 450 на 250 / 350 / 450 / 650. Твой объём — 350.",
+     h2:"На 350 мл — 270 мл.",
+     ex:"Гранатовый американо 350 мл: гранатового сока 270 мл."},
+
+    {cat:"Горячие напитки", type:"single", q:"Гранатовый американо 650 мл — сколько гранатового сока?",
+     o:["450 мл","190 мл","270 мл","340 мл"], a:0,
+     h1:"Шкала Гранатовый американо: 190 / 270 / 340 / … на 250 / 350 / … / 650. Твой объём — 650.",
+     h2:"На 650 мл — 450 мл.",
+     ex:"Гранатовый американо 650 мл: гранатового сока 450 мл."},
+
+    {cat:"Горячие напитки", type:"single", q:"Какао 650 мл — сколько молока?",
+     o:["440 мл","190 мл","260 мл","320 мл"], a:0,
+     h1:"Шкала Какао: 190 / 260 / 320 / … на 250 / 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 440 мл.",
+     ex:"Какао 650 мл: молока 440 мл."},
+
+    {cat:"Горячие напитки", type:"single", q:"Какао без сахара 250 мл — сколько какао?",
+     o:["7,5 г","10 г","15 г","20 г"], a:0,
+     h1:"Шкала Какао без сахара: … / 10 / 15 / 20 на 250 / 350 / 450 / 650. Твой объём — 250.",
+     h2:"На 250 мл — 7,5 г.",
+     ex:"Какао без сахара 250 мл: какао 7,5 г."},
+
+    {cat:"Горячие напитки", type:"single", q:"Какао без сахара 350 мл — сколько какао?",
+     o:["10 г","7,5 г","15 г","20 г"], a:0,
+     h1:"Шкала Какао без сахара: 7,5 / … / 15 / 20 на 250 / 350 / 450 / 650. Твой объём — 350.",
+     h2:"На 350 мл — 10 г.",
+     ex:"Какао без сахара 350 мл: какао 10 г."},
+
+    {cat:"Горячие напитки", type:"single", q:"Какао без сахара 650 мл — сколько какао?",
+     o:["20 г","7,5 г","10 г","15 г"], a:0,
+     h1:"Шкала Какао без сахара: 7,5 / 10 / 15 / … на 250 / 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 20 г.",
+     ex:"Какао без сахара 650 мл: какао 20 г."},
+
+    {cat:"Горячие напитки", type:"single", q:"Мокачино 250 мл — сколько какао?",
+     o:["8 г","12 г","15 г","20 г"], a:0,
+     h1:"Шкала Мокачино: … / 12 / 15 / 20 на 250 / 350 / 450 / 650. Твой объём — 250.",
+     h2:"На 250 мл — 8 г.",
+     ex:"Мокачино 250 мл: какао 8 г."},
+
+    {cat:"Горячие напитки", type:"single", q:"Мокачино 450 мл — сколько какао?",
+     o:["15 г","8 г","12 г","20 г"], a:0,
+     h1:"Шкала Мокачино: 8 / 12 / … / 20 на 250 / 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 15 г.",
+     ex:"Мокачино 450 мл: какао 15 г."},
+
+    {cat:"Горячие напитки", type:"single", q:"Мокачино 650 мл — сколько какао?",
+     o:["20 г","8 г","12 г","15 г"], a:0,
+     h1:"Шкала Мокачино: 8 / 12 / 15 / … на 250 / 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 20 г.",
+     ex:"Мокачино 650 мл: какао 20 г."},
+
+    {cat:"Матча", type:"single", q:"Матча латте 450 мл — сколько Air Matcha?",
+     o:["3 г","2,5 г","3,5 г","4,5 г"], a:0,
+     h1:"Шкала Матча латте: 2,5 / … / 3,5 на 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 3 г.",
+     ex:"Матча латте 450 мл: Air Matcha 3 г."},
+
+    {cat:"Матча", type:"single", q:"Матча латте 650 мл — сколько Air Matcha?",
+     o:["3,5 г","2,5 г","3 г","5,3 г"], a:0,
+     h1:"Шкала Матча латте: 2,5 / 3 / … на 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 3,5 г.",
+     ex:"Матча латте 650 мл: Air Matcha 3,5 г."},
+
+    {cat:"Горячие напитки", type:"single", q:"Горячий шоколад 350 мл — сколько смеси для горячего шоколада?",
+     o:["40 г","30 г","60 г","80 г"], a:0,
+     h1:"Шкала Горячий шоколад: 30 / … на 250 / 350. Твой объём — 350.",
+     h2:"На 350 мл — 40 г.",
+     ex:"Горячий шоколад 350 мл: смеси для горячего шоколада 40 г."},
+
+    {cat:"Горячие напитки", type:"single", q:"Капучино с мороженым 250 мл — сколько мороженого?",
+     o:["60 г","90 г","120 г","150 г"], a:0,
+     h1:"Шкала Капучино с мороженым: … / 90 / 120 / 150 на 250 / 350 / 450 / 650. Твой объём — 250.",
+     h2:"На 250 мл — 60 г.",
+     ex:"Капучино с мороженым 250 мл: мороженого 60 г."},
+
+    {cat:"Горячие напитки", type:"single", q:"Капучино с мороженым 350 мл — сколько мороженого?",
+     o:["90 г","60 г","120 г","150 г"], a:0,
+     h1:"Шкала Капучино с мороженым: 60 / … / 120 / 150 на 250 / 350 / 450 / 650. Твой объём — 350.",
+     h2:"На 350 мл — 90 г.",
+     ex:"Капучино с мороженым 350 мл: мороженого 90 г."},
+
+    {cat:"Горячие напитки", type:"single", q:"Капучино с мороженым 450 мл — сколько мороженого?",
+     o:["120 г","60 г","90 г","150 г"], a:0,
+     h1:"Шкала Капучино с мороженым: 60 / 90 / … / 150 на 250 / 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 120 г.",
+     ex:"Капучино с мороженым 450 мл: мороженого 120 г."},
+
+    {cat:"Горячие напитки", type:"single", q:"Капучино с мороженым 650 мл — сколько мороженого?",
+     o:["150 г","60 г","90 г","120 г"], a:0,
+     h1:"Шкала Капучино с мороженым: 60 / 90 / 120 / … на 250 / 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 150 г.",
+     ex:"Капучино с мороженым 650 мл: мороженого 150 г."},
+
+    {cat:"Горячие напитки", type:"single", q:"Халва кофе 350 мл — сколько халвы?",
+     o:["50 г","70 г","100 г","75 г"], a:0,
+     h1:"Шкала Халва кофе: … / 70 / 100 на 350 / 450 / 650. Твой объём — 350.",
+     h2:"На 350 мл — 50 г.",
+     ex:"Халва кофе 350 мл: халвы 50 г."},
+
+    {cat:"Горячие напитки", type:"single", q:"Халва кофе 450 мл — сколько халвы?",
+     o:["70 г","50 г","100 г","105 г"], a:0,
+     h1:"Шкала Халва кофе: 50 / … / 100 на 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 70 г.",
+     ex:"Халва кофе 450 мл: халвы 70 г."},
+
+    {cat:"Горячие напитки", type:"single", q:"Халва кофе 650 мл — сколько халвы?",
+     o:["100 г","50 г","70 г","150 г"], a:0,
+     h1:"Шкала Халва кофе: 50 / 70 / … на 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 100 г.",
+     ex:"Халва кофе 650 мл: халвы 100 г."},
+
+    {cat:"Раф", type:"single", q:"Раф классический 450 мл — сколько молока?",
+     o:["140 мл","110 мл","200 мл","210 мл"], a:0,
+     h1:"Шкала Раф классический: 110 / … / 200 на 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 140 мл.",
+     ex:"Раф классический 450 мл: молока 140 мл."},
+
+    {cat:"Раф", type:"single", q:"Раф Тирамису 450 мл — сколько сиропа «Шок. печенье»?",
+     o:["20 мл","15 мл","30 мл","40 мл"], a:0,
+     h1:"Шкала Раф Тирамису: 15 / … / 30 на 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 20 мл.",
+     ex:"Раф Тирамису 450 мл: сиропа «Шок. печенье» 20 мл."},
+
+    {cat:"Раф", type:"single", q:"Раф Тирамису 650 мл — сколько сиропа «Шок. печенье»?",
+     o:["30 мл","15 мл","20 мл","45 мл"], a:0,
+     h1:"Шкала Раф Тирамису: 15 / 20 / … на 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 30 мл.",
+     ex:"Раф Тирамису 650 мл: сиропа «Шок. печенье» 30 мл."},
+
+    {cat:"Раф", type:"single", q:"Раф урбеч 450 мл — сколько урбеча?",
+     o:["30 г","20 г","40 г","45 г"], a:0,
+     h1:"Шкала Раф урбеч: 20 / … / 40 на 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 30 г.",
+     ex:"Раф урбеч 450 мл: урбеча 30 г."},
+
+    {cat:"Раф", type:"single", q:"Раф урбеч 650 мл — сколько урбеча?",
+     o:["40 г","20 г","30 г","60 г"], a:0,
+     h1:"Шкала Раф урбеч: 20 / 30 / … на 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 40 г.",
+     ex:"Раф урбеч 650 мл: урбеча 40 г."},
+
+    {cat:"Раф", type:"single", q:"Раф пряная тыква 450 мл — сколько смеси «пряная тыква»?",
+     o:["20 г","15 г","25 г","30 г"], a:0,
+     h1:"Шкала Раф пряная тыква: 15 / … / 25 на 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 20 г.",
+     ex:"Раф пряная тыква 450 мл: смеси «пряная тыква» 20 г."},
+
+    {cat:"Раф", type:"single", q:"Раф пряная тыква 650 мл — сколько смеси «пряная тыква»?",
+     o:["25 г","15 г","20 г","37,5 г"], a:0,
+     h1:"Шкала Раф пряная тыква: 15 / 20 / … на 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 25 г.",
+     ex:"Раф пряная тыква 650 мл: смеси «пряная тыква» 25 г."},
+
+    {cat:"Раф", type:"single", q:"Раф абрикосовый ликёр 450 мл — сколько сиропа амаретто?",
+     o:["25 мл","20 мл","30 мл","37,5 мл"], a:0,
+     h1:"Шкала Раф абрикосовый ликёр: 20 / … / 30 на 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 25 мл.",
+     ex:"Раф абрикосовый ликёр 450 мл: сиропа амаретто 25 мл."},
+
+    {cat:"Раф", type:"single", q:"Раф абрикосовый ликёр 650 мл — сколько сиропа амаретто?",
+     o:["30 мл","20 мл","25 мл","45 мл"], a:0,
+     h1:"Шкала Раф абрикосовый ликёр: 20 / 25 / … на 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 30 мл.",
+     ex:"Раф абрикосовый ликёр 650 мл: сиропа амаретто 30 мл."},
+
+    {cat:"Авторские напитки", type:"single", q:"Раф острый-медовый 650 мл — сколько эспрессо?",
+     o:["60 мл","45 мл","90 мл","120 мл"], a:0,
+     h1:"Шкала Раф острый-медовый: 45 / … на 375 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 60 мл.",
+     ex:"Раф острый-медовый 650 мл: эспрессо 60 мл."},
+
+    {cat:"Авторские напитки", type:"single", q:"Раф азиатские специи с кокосом 650 мл — сколько сливок?",
+     o:["200 мл","110 мл","300 мл","400 мл"], a:0,
+     h1:"Шкала Раф азиатские специи с кокосом: 110 / … на 375 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 200 мл.",
+     ex:"Раф азиатские специи с кокосом 650 мл: сливок 200 мл."},
+
+    {cat:"Авторские напитки", type:"single", q:"Раф земляничный с цитрусовым перцем 650 мл — сколько сливок?",
+     o:["380 мл","210 мл","570 мл","760 мл"], a:0,
+     h1:"Шкала Раф земляничный с цитрусовым перцем: 210 / … на 375 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 380 мл.",
+     ex:"Раф земляничный с цитрусовым перцем 650 мл: сливок 380 мл."},
+
+    {cat:"Авторские напитки", type:"single", q:"Латте жареные орехи со сливочным ликером 650 мл — сколько молока?",
+     o:["420 мл","250 мл","630 мл","840 мл"], a:0,
+     h1:"Шкала Латте жареные орехи со сливочным ликером: 250 / … на 375 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 420 мл.",
+     ex:"Латте жареные орехи со сливочным ликером 650 мл: молока 420 мл."},
+
+    {cat:"Авторские напитки", type:"single", q:"Латте кокосовая сгущёнка 650 мл — сколько сиропа?",
+     o:["45 мл","30 мл","67,5 мл","90 мл"], a:0,
+     h1:"Шкала Латте кокосовая сгущёнка: 30 / … на 375 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 45 мл.",
+     ex:"Латте кокосовая сгущёнка 650 мл: сиропа 45 мл."},
+
+    {cat:"Авторские напитки", type:"single", q:"Латте груша-жасмин-белый шоколад 650 мл — сколько молока?",
+     o:["420 мл","250 мл","630 мл","840 мл"], a:0,
+     h1:"Шкала Латте груша-жасмин-белый шоколад: 250 / … на 375 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 420 мл.",
+     ex:"Латте груша-жасмин-белый шоколад 650 мл: молока 420 мл."},
+
+    {cat:"Авторские напитки", type:"single", q:"Американо вишня-вино-шоколад 650 мл — сколько горячей воды?",
+     o:["460 мл","280 мл","690 мл","920 мл"], a:0,
+     h1:"Шкала Американо вишня-вино-шоколад: 280 / … на 375 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 460 мл.",
+     ex:"Американо вишня-вино-шоколад 650 мл: горячей воды 460 мл."},
+
+    {cat:"Авторские напитки", type:"single", q:"Тёплый бамбл «Согревающая вишня» 450 мл — сколько вишнёвого сока?",
+     o:["300 мл","260 мл","380 мл","450 мл"], a:0,
+     h1:"Шкала Тёплый бамбл «Согревающая вишня»: 260 / … / 380 на 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 300 мл.",
+     ex:"Тёплый бамбл «Согревающая вишня» 450 мл: вишнёвого сока 300 мл."},
+
+    {cat:"Авторские напитки", type:"single", q:"Тёплый бамбл «Согревающая вишня» 650 мл — сколько вишнёвого сока?",
+     o:["380 мл","260 мл","300 мл","570 мл"], a:0,
+     h1:"Шкала Тёплый бамбл «Согревающая вишня»: 260 / 300 / … на 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 380 мл.",
+     ex:"Тёплый бамбл «Согревающая вишня» 650 мл: вишнёвого сока 380 мл."},
+
+    {cat:"Авторские напитки", type:"single", q:"Тёплый бамбл «Медово-карамельный» 450 мл — сколько апельсинового сока?",
+     o:["300 мл","250 мл","400 мл","450 мл"], a:0,
+     h1:"Шкала Тёплый бамбл «Медово-карамельный»: 250 / … / 400 на 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 300 мл.",
+     ex:"Тёплый бамбл «Медово-карамельный» 450 мл: апельсинового сока 300 мл."},
+
+    {cat:"Авторские напитки", type:"single", q:"Тёплый бамбл «Медово-карамельный» 650 мл — сколько апельсинового сока?",
+     o:["400 мл","250 мл","300 мл","600 мл"], a:0,
+     h1:"Шкала Тёплый бамбл «Медово-карамельный»: 250 / 300 / … на 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 400 мл.",
+     ex:"Тёплый бамбл «Медово-карамельный» 650 мл: апельсинового сока 400 мл."},
+
+    {cat:"Авторские напитки", type:"single", q:"Латте черника 450 мл — сколько смеси «черника»?",
+     o:["30 г","20 г","40 г","45 г"], a:0,
+     h1:"Шкала Латте черника: 20 / … / 40 на 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 30 г.",
+     ex:"Латте черника 450 мл: смеси «черника» 30 г."},
+
+    {cat:"Авторские напитки", type:"single", q:"Латте черника 650 мл — сколько смеси «черника»?",
+     o:["40 г","20 г","30 г","60 г"], a:0,
+     h1:"Шкала Латте черника: 20 / 30 / … на 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 40 г.",
+     ex:"Латте черника 650 мл: смеси «черника» 40 г."},
+
+    {cat:"Авторские напитки", type:"single", q:"Латте вишня-миндаль 450 мл — сколько смеси «миндаль-вишня»?",
+     o:["30 г","20 г","40 г","45 г"], a:0,
+     h1:"Шкала Латте вишня-миндаль: 20 / … / 40 на 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 30 г.",
+     ex:"Латте вишня-миндаль 450 мл: смеси «миндаль-вишня» 30 г."},
+
+    {cat:"Авторские напитки", type:"single", q:"Латте вишня-миндаль 650 мл — сколько смеси «миндаль-вишня»?",
+     o:["40 г","20 г","30 г","60 г"], a:0,
+     h1:"Шкала Латте вишня-миндаль: 20 / 30 / … на 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 40 г.",
+     ex:"Латте вишня-миндаль 650 мл: смеси «миндаль-вишня» 40 г."},
+
+    {cat:"Матча", type:"single", q:"Матча черника 450 мл — сколько матчи голубика?",
+     o:["30 г","20 г","40 г","45 г"], a:0,
+     h1:"Шкала Матча черника: 20 / … / 40 на 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 30 г.",
+     ex:"Матча черника 450 мл: матчи голубика 30 г."},
+
+    {cat:"Матча", type:"single", q:"Матча черника 650 мл — сколько матчи голубика?",
+     o:["40 г","20 г","30 г","60 г"], a:0,
+     h1:"Шкала Матча черника: 20 / 30 / … на 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 40 г.",
+     ex:"Матча черника 650 мл: матчи голубика 40 г."},
+
+    {cat:"Матча", type:"single", q:"Матча дикая клубника 350 мл — сколько смеси «дикая клубника»?",
+     o:["20 г","30 г","40 г","15 г"], a:0,
+     h1:"Шкала Матча дикая клубника: … / 30 / 40 на 350 / 450 / 650. Твой объём — 350.",
+     h2:"На 350 мл — 20 г.",
+     ex:"Матча дикая клубника 350 мл: смеси «дикая клубника» 20 г."},
+
+    {cat:"Матча", type:"single", q:"Матча дикая клубника 450 мл — сколько смеси «дикая клубника»?",
+     o:["30 г","20 г","40 г","45 г"], a:0,
+     h1:"Шкала Матча дикая клубника: 20 / … / 40 на 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 30 г.",
+     ex:"Матча дикая клубника 450 мл: смеси «дикая клубника» 30 г."},
+
+    {cat:"Матча", type:"single", q:"Матча крыжовник-яблоко 350 мл — сколько смеси «крыжовник»?",
+     o:["20 г","30 г","40 г","15 г"], a:0,
+     h1:"Шкала Матча крыжовник-яблоко: … / 30 / 40 на 350 / 450 / 650. Твой объём — 350.",
+     h2:"На 350 мл — 20 г.",
+     ex:"Матча крыжовник-яблоко 350 мл: смеси «крыжовник» 20 г."},
+
+    {cat:"Матча", type:"single", q:"Матча крыжовник-яблоко 650 мл — сколько смеси «крыжовник»?",
+     o:["40 г","20 г","30 г","60 г"], a:0,
+     h1:"Шкала Матча крыжовник-яблоко: 20 / 30 / … на 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 40 г.",
+     ex:"Матча крыжовник-яблоко 650 мл: смеси «крыжовник» 40 г."},
+
+    {cat:"Холодные напитки", type:"single", q:"Айс латте 300 мл — сколько молока?",
+     o:["130 мл","200 мл","195 мл","260 мл"], a:0,
+     h1:"Шкала Айс латте: … / 200 на 300 / 500. Твой объём — 300.",
+     h2:"На 300 мл — 130 мл.",
+     ex:"Айс латте 300 мл: молока 130 мл."},
+
+    {cat:"Холодные напитки", type:"single", q:"Фраппучино 300 мл — сколько молока?",
+     o:["130 мл","200 мл","195 мл","260 мл"], a:0,
+     h1:"Шкала Фраппучино: … / 200 на 300 / 500. Твой объём — 300.",
+     h2:"На 300 мл — 130 мл.",
+     ex:"Фраппучино 300 мл: молока 130 мл."},
+
+    {cat:"Холодные напитки", type:"single", q:"Фраппучино 500 мл — сколько молока?",
+     o:["200 мл","130 мл","300 мл","400 мл"], a:0,
+     h1:"Шкала Фраппучино: 130 / … на 300 / 500. Твой объём — 500.",
+     h2:"На 500 мл — 200 мл.",
+     ex:"Фраппучино 500 мл: молока 200 мл."},
+
+    {cat:"Холодные напитки", type:"single", q:"Айс гранитас 300 мл — сколько гранатового сока?",
+     o:["150 мл","300 мл","225 мл","112,5 мл"], a:0,
+     h1:"Шкала Айс гранитас: … / 300 на 300 / 500. Твой объём — 300.",
+     h2:"На 300 мл — 150 мл.",
+     ex:"Айс гранитас 300 мл: гранатового сока 150 мл."},
+
+    {cat:"Холодные напитки", type:"single", q:"Айс американо 300 мл — сколько воды?",
+     o:["150 мл","300 мл","225 мл","112,5 мл"], a:0,
+     h1:"Шкала Айс американо: … / 300 на 300 / 500. Твой объём — 300.",
+     h2:"На 300 мл — 150 мл.",
+     ex:"Айс американо 300 мл: воды 150 мл."},
+
+    {cat:"Холодные напитки", type:"single", q:"Айс матча 300 мл — сколько молока?",
+     o:["150 мл","300 мл","225 мл","112,5 мл"], a:0,
+     h1:"Шкала Айс матча: … / 300 на 300 / 500. Твой объём — 300.",
+     h2:"На 300 мл — 150 мл.",
+     ex:"Айс матча 300 мл: молока 150 мл."},
+
+    {cat:"Холодные напитки", type:"single", q:"Айс матча 500 мл — сколько молока?",
+     o:["300 мл","150 мл","450 мл","600 мл"], a:0,
+     h1:"Шкала Айс матча: 150 / … на … / 500. Твой объём — 500.",
+     h2:"На 500 мл — 300 мл.",
+     ex:"Айс матча 500 мл: молока 300 мл."},
+
+    {cat:"Холодные напитки", type:"single", q:"Бабл латте 300 мл — сколько джус-боллов?",
+     o:["60 г","100 г","90 г","120 г"], a:0,
+     h1:"Шкала Бабл латте: … / 100 на 300 / 500. Твой объём — 300.",
+     h2:"На 300 мл — 60 г.",
+     ex:"Бабл латте 300 мл: джус боллов 60 г."},
+
+    {cat:"Холодные напитки", type:"single", q:"Бабл латте 500 мл — сколько джус-боллов?",
+     o:["100 г","60 г","150 г","200 г"], a:0,
+     h1:"Шкала Бабл латте: 60 / … на 300 / 500. Твой объём — 500.",
+     h2:"На 500 мл — 100 г.",
+     ex:"Бабл латте 500 мл: джус боллов 100 г."},
+
+    {cat:"Холодные напитки", type:"single", q:"Бабл оранж кофе 300 мл — сколько апельсинового сока?",
+     o:["150 мл","300 мл","225 мл","112,5 мл"], a:0,
+     h1:"Шкала Бабл оранж кофе: … / 300 на 300 / 500. Твой объём — 300.",
+     h2:"На 300 мл — 150 мл.",
+     ex:"Бабл оранж кофе 300 мл: апельсинового сока 150 мл."},
+
+    {cat:"Холодные напитки", type:"single", q:"Бабл американо 500 мл — сколько воды?",
+     o:["300 мл","150 мл","450 мл","600 мл"], a:0,
+     h1:"Шкала Бабл американо: 150 / … на … / 500. Твой объём — 500.",
+     h2:"На 500 мл — 300 мл.",
+     ex:"Бабл американо 500 мл: воды 300 мл."},
+
+    {cat:"Холодные напитки", type:"single", q:"Гранатовый бабл 300 мл — сколько гранатового сока?",
+     o:["150 мл","300 мл","225 мл","112,5 мл"], a:0,
+     h1:"Шкала Гранатовый бабл: … / 300 на 300 / 500. Твой объём — 300.",
+     h2:"На 300 мл — 150 мл.",
+     ex:"Гранатовый бабл 300 мл: гранатового сока 150 мл."},
+
+    {cat:"Холодные напитки", type:"single", q:"Гранатовый бабл 500 мл — сколько гранатового сока?",
+     o:["300 мл","150 мл","450 мл","600 мл"], a:0,
+     h1:"Шкала Гранатовый бабл: 150 / … на … / 500. Твой объём — 500.",
+     h2:"На 500 мл — 300 мл.",
+     ex:"Гранатовый бабл 500 мл: гранатового сока 300 мл."},
+
+    {cat:"Холодные напитки", type:"single", q:"Тропический бабл 500 мл — сколько апельсинового сока?",
+     o:["300 мл","150 мл","450 мл","600 мл"], a:0,
+     h1:"Шкала Тропический бабл: 150 / … на … / 500. Твой объём — 500.",
+     h2:"На 500 мл — 300 мл.",
+     ex:"Тропический бабл 500 мл: апельсинового сока 300 мл."},
+
+    {cat:"Холодные напитки", type:"single", q:"Бабл матча 300 мл — сколько джус-боллов?",
+     o:["60 г","100 г","90 г","120 г"], a:0,
+     h1:"Шкала Бабл матча: … / 100 на 300 / 500. Твой объём — 300.",
+     h2:"На 300 мл — 60 г.",
+     ex:"Бабл матча 300 мл: джус боллов 60 г."},
+
+    {cat:"Холодные напитки", type:"single", q:"Бабл матча 500 мл — сколько джус-боллов?",
+     o:["100 г","60 г","150 г","200 г"], a:0,
+     h1:"Шкала Бабл матча: 60 / … на 300 / 500. Твой объём — 500.",
+     h2:"На 500 мл — 100 г.",
+     ex:"Бабл матча 500 мл: джус боллов 100 г."},
+
+    {cat:"Чай и лимонады", type:"single", q:"Ягодный чай 350 мл — сколько пюре?",
+     o:["60 г","90 г","120 г","45 г"], a:0,
+     h1:"Шкала Ягодный чай: … / 90 / 120 на 350 / 450 / 650. Твой объём — 350.",
+     h2:"На 350 мл — 60 г.",
+     ex:"Ягодный чай 350 мл: пюре 60 г."},
+
+    {cat:"Чай и лимонады", type:"single", q:"Глинтвейн 350 мл — сколько вишнёвого сока?",
+     o:["300 мл","400 мл","540 мл","450 мл"], a:0,
+     h1:"Шкала Глинтвейн: … / 400 / 540 на 350 / 450 / 650. Твой объём — 350.",
+     h2:"На 350 мл — 300 мл.",
+     ex:"Глинтвейн 350 мл: вишнёвого сока 300 мл."},
+
+    {cat:"Чай и лимонады", type:"single", q:"Глинтвейн 450 мл — сколько вишнёвого сока?",
+     o:["400 мл","300 мл","540 мл","600 мл"], a:0,
+     h1:"Шкала Глинтвейн: 300 / … / 540 на 350 / 450 / 650. Твой объём — 450.",
+     h2:"На 450 мл — 400 мл.",
+     ex:"Глинтвейн 450 мл: вишнёвого сока 400 мл."},
+
+    {cat:"Чай и лимонады", type:"single", q:"Глинтвейн 650 мл — сколько вишнёвого сока?",
+     o:["540 мл","300 мл","400 мл","810 мл"], a:0,
+     h1:"Шкала Глинтвейн: 300 / 400 / … на 350 / 450 / 650. Твой объём — 650.",
+     h2:"На 650 мл — 540 мл.",
+     ex:"Глинтвейн 650 мл: вишнёвого сока 540 мл."},
+
+    {cat:"Чай и лимонады", type:"single", q:"Протеиновый коктейль 300 мл — сколько протеинового порошка?",
+     o:["30 г","45 г","60 г","22,5 г"], a:0,
+     h1:"Шкала Протеиновый коктейль: … / 45 на 300 / 500. Твой объём — 300.",
+     h2:"На 300 мл — 30 г.",
+     ex:"Протеиновый коктейль 300 мл: протеинового порошка 30 г."},
+
+    {cat:"Чай и лимонады", type:"single", q:"Протеиновый коктейль 500 мл — сколько протеинового порошка?",
+     o:["45 г","30 г","67,5 г","90 г"], a:0,
+     h1:"Шкала Протеиновый коктейль: 30 / … на 300 / 500. Твой объём — 500.",
+     h2:"На 500 мл — 45 г.",
+     ex:"Протеиновый коктейль 500 мл: протеинового порошка 45 г."},
+
+    {cat:"Холодные напитки", type:"single", q:"Ягодный смузи 300 мл — сколько воды?",
+     o:["190 мл","270 мл","285 мл","380 мл"], a:0,
+     h1:"Шкала Ягодный смузи: … / 270 на 300 / 500. Твой объём — 300.",
+     h2:"На 300 мл — 190 мл.",
+     ex:"Ягодный смузи 300 мл: воды 190 мл."},
+
+    {cat:"Холодные напитки", type:"single", q:"Смузи банан-клубника 500 мл — сколько банана?",
+     o:["120 мл","70 мл","180 мл","240 мл"], a:0,
+     h1:"Шкала Смузи банан-клубника: 70 / … на 300 / 500. Твой объём — 500.",
+     h2:"На 500 мл — 120 мл.",
+     ex:"Смузи банан-клубника 500 мл: банана 120 мл."},
+
+    {cat:"Холодные напитки", type:"single", q:"Пина колада 300 мл — сколько ананасового сока?",
+     o:["150 мл","250 мл","225 мл","300 мл"], a:0,
+     h1:"Шкала Пина колада: … / 250 на 300 / 500. Твой объём — 300.",
+     h2:"На 300 мл — 150 мл.",
+     ex:"Пина колада 300 мл: ананасового сока 150 мл."},
+
+    {cat:"Холодные напитки", type:"single", q:"Клубничный санрайс 300 мл — сколько апельсинового сока?",
+     o:["200 мл","400 мл","300 мл","150 мл"], a:0,
+     h1:"Шкала Клубничный санрайс: … / 400 на 300 / 500. Твой объём — 300.",
+     h2:"На 300 мл — 200 мл.",
+     ex:"Клубничный санрайс 300 мл: апельсинового сока 200 мл."},
+
+    {cat:"Холодные напитки", type:"single", q:"Клубничный санрайс 500 мл — сколько апельсинового сока?",
+     o:["400 мл","200 мл","600 мл","800 мл"], a:0,
+     h1:"Шкала Клубничный санрайс: 200 / … на 300 / 500. Твой объём — 500.",
+     h2:"На 500 мл — 400 мл.",
+     ex:"Клубничный санрайс 500 мл: апельсинового сока 400 мл."},
+
+    {cat:"Холодные напитки", type:"single", q:"Молочный коктейль 300 мл — сколько мороженого?",
+     o:["60 г","100 г","90 г","120 г"], a:0,
+     h1:"Шкала Молочный коктейль: … / 100 на 300 / 500. Твой объём — 300.",
+     h2:"На 300 мл — 60 г.",
+     ex:"Молочный коктейль 300 мл: мороженого 60 г."},
+
+    {cat:"Холодные напитки", type:"single", q:"Голубая лагуна 500 мл — сколько спрайта?",
+     o:["300 мл","150 мл","450 мл","600 мл"], a:0,
+     h1:"Шкала Голубая лагуна: 150 / … на … / 500. Твой объём — 500.",
+     h2:"На 500 мл — 300 мл.",
+     ex:"Голубая лагуна 500 мл: спрайта 300 мл."},
+
+    {cat:"Эспрессо", type:"multi", q:"Что входит в двойной эспрессо?",
+     o:["эспрессо","вода","молоко","сливки","какао"], a:[0,1],
+     h1:"Вспомни состав двойной эспрессо: компонентов 2. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 2.",
+     ex:"Двойной эспрессо: эспрессо + вода."},
+
+    {cat:"Горячие напитки", type:"multi", q:"Что входит в капучино?",
+     o:["эспрессо","молоко","какао без сахара","мороженое","гранатовый сок"], a:[0,1],
+     h1:"Вспомни состав капучино: компонентов 2. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 2.",
+     ex:"Капучино: эспрессо + молоко."},
+
+    {cat:"Горячие напитки", type:"multi", q:"Что входит в латте?",
+     o:["эспрессо","молоко","мороженое","горячая вода","смесь для горячего шоколада"], a:[0,1],
+     h1:"Вспомни состав латте: компонентов 2. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 2.",
+     ex:"Латте: эспрессо + молоко."},
+
+    {cat:"Горячие напитки", type:"multi", q:"Что входит в флэт уайт?",
+     o:["эспрессо","молоко","смесь для горячего шоколада","гранатовый сок","какао без сахара"], a:[0,1],
+     h1:"Вспомни состав флэт уайт: компонентов 2. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 2.",
+     ex:"Флэт уайт: эспрессо + молоко."},
+
+    {cat:"Горячие напитки", type:"multi", q:"Что входит в американо?",
+     o:["эспрессо","горячая вода","мороженое","молоко","какао без сахара"], a:[0,1],
+     h1:"Вспомни состав американо: компонентов 2. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 2.",
+     ex:"Американо: эспрессо + горячая вода."},
+
+    {cat:"Горячие напитки", type:"multi", q:"Что входит в гранатовый американо?",
+     o:["эспрессо","гранатовый сок","мороженое","смесь для горячего шоколада","молоко"], a:[0,1],
+     h1:"Вспомни состав гранатовый американо: компонентов 2. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 2.",
+     ex:"Гранатовый американо: эспрессо + гранатовый сок."},
+
+    {cat:"Горячие напитки", type:"multi", q:"Что входит в какао?",
+     o:["какао","молоко","какао без сахара","гранатовый сок","мороженое"], a:[0,1],
+     h1:"Вспомни состав какао: компонентов 2. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 2.",
+     ex:"Какао: какао + молоко."},
+
+    {cat:"Горячие напитки", type:"multi", q:"Что входит в какао без сахара?",
+     o:["какао без сахара","горячая вода","молоко","халва","смесь для горячего шоколада","эспрессо"], a:[0,1,2],
+     h1:"Вспомни состав какао без сахара: компонентов 3. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 3.",
+     ex:"Какао без сахара: какао без сахара + горячая вода + молоко."},
+
+    {cat:"Горячие напитки", type:"multi", q:"Что входит в мокачино?",
+     o:["эспрессо","молоко","какао","мороженое","смесь для горячего шоколада","халва"], a:[0,1,2],
+     h1:"Вспомни состав мокачино: компонентов 3. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 3.",
+     ex:"Мокачино: эспрессо + молоко + какао."},
+
+    {cat:"Матча", type:"multi", q:"Что входит в матча латте?",
+     o:["матча","горячая вода","молоко","сливки","какао","сироп ваниль"], a:[0,1,2],
+     h1:"Вспомни состав матча латте: компонентов 3. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 3.",
+     ex:"Матча латте: матча + горячая вода + молоко."},
+
+    {cat:"Матча", type:"multi", q:"Что входит в матча?",
+     o:["матча","молоко","горячая вода","сливки","какао"], a:[0,1],
+     h1:"Вспомни состав матча: компонентов 2. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 2.",
+     ex:"Матча: матча + молоко."},
+
+    {cat:"Горячие напитки", type:"multi", q:"Что входит в горячий шоколад?",
+     o:["смесь для горячего шоколада","молоко","эспрессо","горячая вода","гранатовый сок"], a:[0,1],
+     h1:"Вспомни состав горячий шоколад: компонентов 2. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 2.",
+     ex:"Горячий шоколад: смесь для горячего шоколада + молоко."},
+
+    {cat:"Горячие напитки", type:"multi", q:"Что входит в капучино с мороженым?",
+     o:["мороженое","молоко","эспрессо","какао без сахара","какао","гранатовый сок"], a:[0,1,2],
+     h1:"Вспомни состав капучино с мороженым: компонентов 3. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 3.",
+     ex:"Капучино с мороженым: мороженое + молоко + эспрессо."},
+
+    {cat:"Горячие напитки", type:"multi", q:"Что входит в халва кофе?",
+     o:["эспрессо","молоко","халва","какао без сахара","какао","мороженое"], a:[0,1,2],
+     h1:"Вспомни состав халва кофе: компонентов 3. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 3.",
+     ex:"Халва кофе: эспрессо + молоко + халва."},
+
+    {cat:"Раф", type:"multi", q:"Что входит в раф классический?",
+     o:["эспрессо","молоко","сливки","сироп ваниль","какао","корица","лёд"], a:[0,1,2,3],
+     h1:"Вспомни состав раф классический: компонентов 4. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 4.",
+     ex:"Раф классический: эспрессо + молоко + сливки + сироп ваниль."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в раф Тирамису?",
+     o:["молоко","сливки","сироп «Шок. печенье»","кордиал кофейный ликёр","посыпка шоколадное печенье","апельсиновый сок","посыпка вишня","сироп ваниль"], a:[0,1,2,3,4],
+     h1:"Вспомни состав раф Тирамису: компонентов 5. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 5.",
+     ex:"Раф Тирамису: молоко + сливки + сироп «Шок. печенье» + кордиал кофейный ликёр + посыпка шоколадное печенье."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в раф урбеч?",
+     o:["молоко","сливки","урбеч","сироп ваниль","сироп карамель","посыпка цитрусовый перец","сироп азиатские специи с кокосом"], a:[0,1,2,3],
+     h1:"Вспомни состав раф урбеч: компонентов 4. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 4.",
+     ex:"Раф урбеч: молоко + сливки + урбеч + сироп ваниль."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в раф пряная тыква?",
+     o:["молоко","смесь «пряная тыква»","сироп карамель","взбитые сливки","посыпка пряник","горячая вода","сливки","посыпка имбирный пряник"], a:[0,1,2,3,4],
+     h1:"Вспомни состав раф пряная тыква: компонентов 5. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 5.",
+     ex:"Раф пряная тыква: молоко + смесь «пряная тыква» + сироп карамель + взбитые сливки + посыпка пряник."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в раф абрикосовый ликёр?",
+     o:["молоко","сливки","сироп амаретто","кордиал абрикосовый бурбон","взбитые сливки","сироп «Шок. печенье»","посыпка цитрусовый перец","вишнёвый сок"], a:[0,1,2,3,4],
+     h1:"Вспомни состав раф абрикосовый ликёр: компонентов 5. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 5.",
+     ex:"Раф абрикосовый ликёр: молоко + сливки + сироп амаретто + кордиал абрикосовый бурбон + взбитые сливки."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в раф острый-медовый?",
+     o:["эспрессо","сироп острый-медовый","сливки","молоко","посыпка грильяж","посыпка цитрусовый перец","корица","смесь «крыжовник»"], a:[0,1,2,3,4],
+     h1:"Вспомни состав раф острый-медовый: компонентов 5. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 5.",
+     ex:"Раф острый-медовый: эспрессо + сироп острый-медовый + сливки + молоко + посыпка грильяж."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в раф азиатские специи с кокосом?",
+     o:["эспрессо","сироп азиатские специи с кокосом","сливки","молоко","посыпка имбирный пряник","сироп амаретто","сироп карамель","сироп вишня"], a:[0,1,2,3,4],
+     h1:"Вспомни состав раф азиатские специи с кокосом: компонентов 5. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 5.",
+     ex:"Раф азиатские специи с кокосом: эспрессо + сироп азиатские специи с кокосом + сливки + молоко + посыпка имбирный пряник."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в раф земляничный с цитрусовым перцем?",
+     o:["эспрессо","сироп земляника с цитрусовым перцем","сироп ваниль","сливки","посыпка цитрусовый перец","посыпка фундук","молоко","сироп острый-медовый"], a:[0,1,2,3,4],
+     h1:"Вспомни состав раф земляничный с цитрусовым перцем: компонентов 5. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 5.",
+     ex:"Раф земляничный с цитрусовым перцем: эспрессо + сироп земляника с цитрусовым перцем + сироп ваниль + сливки + посыпка цитрусовый перец."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в латте жареные орехи со сливочным ликером?",
+     o:["эспрессо","молоко","сироп жареные орехи со сливочным ликером","посыпка фундук","кордиал кофейный ликёр","смесь «пряная тыква»","смесь «дикая клубника»"], a:[0,1,2,3],
+     h1:"Вспомни состав латте жареные орехи со сливочным ликером: компонентов 4. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 4.",
+     ex:"Латте жареные орехи со сливочным ликером: эспрессо + молоко + сироп жареные орехи со сливочным ликером + посыпка фундук."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в латте кокосовая сгущёнка?",
+     o:["эспрессо","молоко","сироп кокосовая сгущёнка","посыпка специи","смесь «миндаль-вишня»","смесь «крыжовник»","посыпка имбирный пряник"], a:[0,1,2,3],
+     h1:"Вспомни состав латте кокосовая сгущёнка: компонентов 4. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 4.",
+     ex:"Латте кокосовая сгущёнка: эспрессо + молоко + сироп кокосовая сгущёнка + посыпка специи."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в латте груша-жасмин-белый шоколад?",
+     o:["эспрессо","молоко","сироп груша-жасмин-белый шоколад","посыпка шоколадное печенье","горячая вода","слайс апельсина","топпинг ваниль"], a:[0,1,2,3],
+     h1:"Вспомни состав латте груша-жасмин-белый шоколад: компонентов 4. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 4.",
+     ex:"Латте груша-жасмин-белый шоколад: эспрессо + молоко + сироп груша-жасмин-белый шоколад + посыпка шоколадное печенье."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в американо вишня-вино-шоколад?",
+     o:["эспрессо","сироп вишня-вино-шоколад","горячая вода","сироп амаретто","сироп кокосовая сгущёнка","попкорн"], a:[0,1,2],
+     h1:"Вспомни состав американо вишня-вино-шоколад: компонентов 3. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 3.",
+     ex:"Американо вишня-вино-шоколад: эспрессо + сироп вишня-вино-шоколад + горячая вода."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в тёплый бамбл «Согревающая вишня»?",
+     o:["вишнёвый сок","эспрессо","сироп вишня-вино-шоколад","слайс грейпфрута","корица","смесь «крыжовник»","сироп амаретто","сироп азиатские специи с кокосом"], a:[0,1,2,3,4],
+     h1:"Вспомни состав тёплый бамбл «Согревающая вишня»: компонентов 5. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 5.",
+     ex:"Тёплый бамбл «Согревающая вишня»: вишнёвый сок + эспрессо + сироп вишня-вино-шоколад + слайс грейпфрута + корица."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в тёплый бамбл «Медово-карамельный»?",
+     o:["апельсиновый сок","эспрессо","сироп мёд-яблоко-карамель","слайс апельсина","корица","посыпка яблоко","посыпка грильяж","смесь «миндаль-вишня»"], a:[0,1,2,3,4],
+     h1:"Вспомни состав тёплый бамбл «Медово-карамельный»: компонентов 5. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 5.",
+     ex:"Тёплый бамбл «Медово-карамельный»: апельсиновый сок + эспрессо + сироп мёд-яблоко-карамель + слайс апельсина + корица."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в латте черника?",
+     o:["молоко","эспрессо","сироп ежевика","смесь «черника»","специя чёрная смородина","сироп земляника с цитрусовым перцем","урбеч","сироп жареные орехи со сливочным ликером"], a:[0,1,2,3,4],
+     h1:"Вспомни состав латте черника: компонентов 5. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 5.",
+     ex:"Латте черника: молоко + эспрессо + сироп ежевика + смесь «черника» + специя чёрная смородина."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в латте вишня-миндаль?",
+     o:["молоко","эспрессо","смесь «миндаль-вишня»","сироп вишня","посыпка вишня","сироп острый-медовый","сироп карамель","посыпка фундук"], a:[0,1,2,3,4],
+     h1:"Вспомни состав латте вишня-миндаль: компонентов 5. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 5.",
+     ex:"Латте вишня-миндаль: молоко + эспрессо + смесь «миндаль-вишня» + сироп вишня + посыпка вишня."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в матча черника?",
+     o:["молоко","матча голубика","посыпка чёрная смородина","вишнёвый сок","эспрессо","сироп «Шок. печенье»"], a:[0,1,2],
+     h1:"Вспомни состав матча черника: компонентов 3. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 3.",
+     ex:"Матча черника: молоко + матча голубика + посыпка чёрная смородина."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в матча дикая клубника?",
+     o:["молоко","смесь «дикая клубника»","посыпка малина","посыпка шоколадное печенье","корица","апельсиновый сок"], a:[0,1,2],
+     h1:"Вспомни состав матча дикая клубника: компонентов 3. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 3.",
+     ex:"Матча дикая клубника: молоко + смесь «дикая клубника» + посыпка малина."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в матча крыжовник-яблоко?",
+     o:["молоко","смесь «крыжовник»","посыпка яблоко","корица","мороженое","вишнёвый сок"], a:[0,1,2],
+     h1:"Вспомни состав матча крыжовник-яблоко: компонентов 3. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 3.",
+     ex:"Матча крыжовник-яблоко: молоко + смесь «крыжовник» + посыпка яблоко."},
+
+    {cat:"Авторские напитки", type:"multi", q:"Что входит в аффогато поп-арт?",
+     o:["мороженое","эспрессо","топпинг ваниль","сироп попкорн","попкорн","сироп кокосовая сгущёнка","слайс грейпфрута","специя чёрная смородина"], a:[0,1,2,3,4],
+     h1:"Вспомни состав аффогато поп-арт: компонентов 5. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 5.",
+     ex:"Аффогато поп-арт: мороженое + эспрессо + топпинг ваниль + сироп попкорн + попкорн."},
+
+    {cat:"Холодные напитки", type:"multi", q:"Что входит в эспрессо тоник?",
+     o:["лёд","тоник","эспрессо","клубничный сироп","горячая вода","сливки"], a:[0,1,2],
+     h1:"Вспомни состав эспрессо тоник: компонентов 3. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 3.",
+     ex:"Эспрессо тоник: лёд + тоник + эспрессо."},
+
+    {cat:"Холодные напитки", type:"multi", q:"Что входит в айс латте?",
+     o:["лёд","молоко","эспрессо","сливки","матча","гранатовый сок","горячая вода"], a:[0,1,2,3],
+     h1:"Вспомни состав айс латте: компонентов 4. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 4.",
+     ex:"Айс латте: лёд + молоко + эспрессо + сливки."},
+
+    {cat:"Холодные напитки", type:"multi", q:"Что входит в фраппучино?",
+     o:["лёд","молоко","эспрессо","сливки","взбитые сливки","шоколадный топпинг","апельсиновый сок","гранатовый сок","джус боллы"], a:[0,1,2,3,4,5],
+     h1:"Вспомни состав фраппучино: компонентов 6. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 6.",
+     ex:"Фраппучино: лёд + молоко + эспрессо + сливки + взбитые сливки + шоколадный топпинг."},
+
+    {cat:"Холодные напитки", type:"multi", q:"Что входит в айс гранитас?",
+     o:["лёд","гранатовый сок","эспрессо","апельсиновый сок","шоколадный топпинг","матча"], a:[0,1,2],
+     h1:"Вспомни состав айс гранитас: компонентов 3. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 3.",
+     ex:"Айс гранитас: лёд + гранатовый сок + эспрессо."},
+
+    {cat:"Холодные напитки", type:"multi", q:"Что входит в оранж кофе?",
+     o:["лёд","апельсиновый сок","эспрессо","тоник","джус боллы","матча"], a:[0,1,2],
+     h1:"Вспомни состав оранж кофе: компонентов 3. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 3.",
+     ex:"Оранж кофе: лёд + апельсиновый сок + эспрессо."},
+
+    {cat:"Холодные напитки", type:"multi", q:"Что входит в айс американо?",
+     o:["лёд","вода","эспрессо","гранатовый сок","молоко","апельсиновый сок"], a:[0,1,2],
+     h1:"Вспомни состав айс американо: компонентов 3. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 3.",
+     ex:"Айс американо: лёд + вода + эспрессо."},
+
+    {cat:"Холодные напитки", type:"multi", q:"Что входит в айс матча?",
+     o:["лёд","молоко","матча","вода","эспрессо","тоник"], a:[0,1,2],
+     h1:"Вспомни состав айс матча: компонентов 3. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 3.",
+     ex:"Айс матча: лёд + молоко + матча."},
+
+    {cat:"Холодные напитки", type:"multi", q:"Что входит в бабл латте?",
+     o:["джус боллы","лёд","молоко","сливки","эспрессо","апельсиновый сок","тоник","взбитые сливки"], a:[0,1,2,3,4],
+     h1:"Вспомни состав бабл латте: компонентов 5. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 5.",
+     ex:"Бабл латте: джус боллы + лёд + молоко + сливки + эспрессо."},
+
+    {cat:"Холодные напитки", type:"multi", q:"Что входит в бабл оранж кофе?",
+     o:["джус боллы","лёд","апельсиновый сок","эспрессо","тоник","вода","горячая вода"], a:[0,1,2,3],
+     h1:"Вспомни состав бабл оранж кофе: компонентов 4. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 4.",
+     ex:"Бабл оранж кофе: джус боллы + лёд + апельсиновый сок + эспрессо."},
+
+    {cat:"Холодные напитки", type:"multi", q:"Что входит в бабл американо?",
+     o:["джус боллы","лёд","вода","эспрессо","гранатовый сок","шоколадный топпинг","взбитые сливки"], a:[0,1,2,3],
+     h1:"Вспомни состав бабл американо: компонентов 4. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 4.",
+     ex:"Бабл американо: джус боллы + лёд + вода + эспрессо."},
+
+    {cat:"Холодные напитки", type:"multi", q:"Что входит в гранатовый бабл?",
+     o:["джус боллы","лёд","гранатовый сок","эспрессо","тоник","молоко","матча"], a:[0,1,2,3],
+     h1:"Вспомни состав гранатовый бабл: компонентов 4. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 4.",
+     ex:"Гранатовый бабл: джус боллы + лёд + гранатовый сок + эспрессо."},
+
+    {cat:"Холодные напитки", type:"multi", q:"Что входит в тропический бабл?",
+     o:["джус боллы","лёд","апельсиновый сок","клубничный сироп","тоник","вода","матча"], a:[0,1,2,3],
+     h1:"Вспомни состав тропический бабл: компонентов 4. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 4.",
+     ex:"Тропический бабл: джус боллы + лёд + апельсиновый сок + клубничный сироп."},
+
+    {cat:"Холодные напитки", type:"multi", q:"Что входит в бабл матча?",
+     o:["джус боллы","лёд","молоко","сливки","матча","горячая вода","эспрессо","гранатовый сок","шоколадный топпинг"], a:[0,1,2,3,4,5],
+     h1:"Вспомни состав бабл матча: компонентов 6. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 6.",
+     ex:"Бабл матча: джус боллы + лёд + молоко + сливки + матча + горячая вода."},
+
+    {cat:"Чай и лимонады", type:"multi", q:"Что входит в ягодный чай?",
+     o:["пюре","горячая вода","кокосовый сироп","клубничный сироп","молотые специи"], a:[0,1],
+     h1:"Вспомни состав ягодный чай: компонентов 2. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 2.",
+     ex:"Ягодный чай: пюре + горячая вода."},
+
+    {cat:"Чай и лимонады", type:"multi", q:"Что входит в глинтвейн?",
+     o:["вишнёвый сок","молотые специи","мороженое","сливки","взбитые сливки"], a:[0,1],
+     h1:"Вспомни состав глинтвейн: компонентов 2. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 2.",
+     ex:"Глинтвейн: вишнёвый сок + молотые специи."},
+
+    {cat:"Чай и лимонады", type:"multi", q:"Что входит в протеиновый коктейль?",
+     o:["протеиновый порошок","молоко","вишнёвый сок","топпинг","сироп Блю Курасао"], a:[0,1],
+     h1:"Вспомни состав протеиновый коктейль: компонентов 2. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 2.",
+     ex:"Протеиновый коктейль: протеиновый порошок + молоко."},
+
+    {cat:"Чай и лимонады", type:"multi", q:"Что входит в ягодный смузи?",
+     o:["клубника","чёрная смородина","вишня","вода","пюре","молоко","горячая вода"], a:[0,1,2,3],
+     h1:"Вспомни состав ягодный смузи: компонентов 4. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 4.",
+     ex:"Ягодный смузи: клубника + чёрная смородина + вишня + вода."},
+
+    {cat:"Чай и лимонады", type:"multi", q:"Что входит в смузи банан-клубника?",
+     o:["клубника","банан","вода","сливки","пюре","горячая вода"], a:[0,1,2],
+     h1:"Вспомни состав смузи банан-клубника: компонентов 3. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 3.",
+     ex:"Смузи банан-клубника: клубника + банан + вода."},
+
+    {cat:"Чай и лимонады", type:"multi", q:"Что входит в пина колада?",
+     o:["лёд","ананасовый сок","кокосовый сироп","сливки","взбитые сливки","молотые специи","чёрная смородина","молоко"], a:[0,1,2,3,4],
+     h1:"Вспомни состав пина колада: компонентов 5. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 5.",
+     ex:"Пина колада: лёд + ананасовый сок + кокосовый сироп + сливки + взбитые сливки."},
+
+    {cat:"Чай и лимонады", type:"multi", q:"Что входит в клубничный санрайс?",
+     o:["лёд","апельсиновый сок","клубничный сироп","пюре","горячая вода","сироп Блю Курасао"], a:[0,1,2],
+     h1:"Вспомни состав клубничный санрайс: компонентов 3. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 3.",
+     ex:"Клубничный санрайс: лёд + апельсиновый сок + клубничный сироп."},
+
+    {cat:"Чай и лимонады", type:"multi", q:"Что входит в молочный коктейль?",
+     o:["мороженое","молоко","топпинг","вишня","лёд","сироп лайм"], a:[0,1,2],
+     h1:"Вспомни состав молочный коктейль: компонентов 3. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 3.",
+     ex:"Молочный коктейль: мороженое + молоко + топпинг."},
+
+    {cat:"Чай и лимонады", type:"multi", q:"Что входит в голубая лагуна?",
+     o:["лёд","спрайт","сироп Блю Курасао","сироп банан","сироп лайм","пюре","апельсиновый сок","сливки"], a:[0,1,2,3,4],
+     h1:"Вспомни состав голубая лагуна: компонентов 5. Лишние варианты — ингредиенты соседних напитков.",
+     h2:"Верных вариантов — 5.",
+     ex:"Голубая лагуна: лёд + спрайт + сироп Блю Курасао + сироп банан + сироп лайм."}
+  ];
+
+  /* ================= state ================= */
+  var S = {
+    mode:"exam",
+    len:35,
+    topics:[],
+    gramsGroup:"all",
+    queue:[],
+    idx:0,
+    answers:[],
+    hints:0,
+    startedAt:0,
+    checked:false,
+    sel:[]
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var screens = ["start","quiz","result","cheat"];
+
+  function show(name){
+    screens.forEach(function(n){
+      $("screen-"+n).classList.toggle("active", n===name);
+    });
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t = a[i]; a[i]=a[j]; a[j]=t;
+    }
+    return a;
+  }
+
+  var CATS = [];
+  BANK.forEach(function(q){ if(CATS.indexOf(q.cat)<0) CATS.push(q.cat); });
+
+  /* «граммовки» — вопросы, где ответ это вес/объём (г, мл) */
+  BANK.forEach(function(q){
+    var ans = Array.isArray(q.a)
+      ? q.a.map(function(i){ return q.o[i]; }).join(" ")
+      : q.o[q.a];
+    var isAmount = /[Сс]колько|Какой выход/.test(q.q) && /\d+([.,]\d+)?\s*(мл|г|гр)(?![а-яё])/i.test(ans);
+    if(isAmount) q.g = 1;
+  });
+  var GRAM_GROUPS = {
+    classic: ["Эспрессо", "Пропорции", "Горячие напитки", "Раф", "Матча"],
+    author: ["Авторские напитки"],
+    cold: ["Холодные напитки", "Чай и лимонады"]
+  };
+
+  function gramsPool(){
+    var g = BANK.filter(function(q){ return q.g; });
+    var grp = S.gramsGroup || "all";
+    if(grp === "all") return g;
+    var cats = GRAM_GROUPS[grp] || [];
+    return g.filter(function(q){ return cats.indexOf(q.cat) >= 0; });
+  }
+
+  function gramsNote(){
+    var g = BANK.filter(function(q){ return q.g; });
+    var n = function(grp){
+      var cats = GRAM_GROUPS[grp] || [];
+      return g.filter(function(q){ return cats.indexOf(q.cat) >= 0; }).length;
+    };
+    $("grams-note").innerHTML = "Только вес и объём. Всего " + g.length +
+      " · классика " + n("classic") +
+      " · авторские " + n("author") +
+      " · холодные и чай " + n("cold");
+  }
+  gramsNote();
+
+  function syncFields(){
+    $("field-topics").hidden = (S.mode !== "topic");
+    $("field-length").hidden = (S.mode !== "exam");
+    $("grams-note").hidden = (S.mode !== "grams");
+    $("field-grams").hidden = (S.mode !== "grams");
+  }
+
+  /* ================= start screen ================= */
+  var lenChips = $("length-chips");
+  lenChips.addEventListener("click", function(e){
+    var b = e.target.closest("[data-len]"); if(!b) return;
+    lenChips.querySelectorAll(".chipbtn").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    S.len = parseInt(b.dataset.len,10);
+  });
+
+  document.querySelectorAll(".mode").forEach(function(m){
+    m.addEventListener("click", function(){
+      document.querySelectorAll(".mode").forEach(function(x){ x.classList.remove("sel"); });
+      m.classList.add("sel");
+      S.mode = m.dataset.mode;
+      syncFields();
+    });
+  });
+
+  $("grams-groups").addEventListener("click", function(e){
+    var b = e.target.closest("[data-grp]"); if(!b) return;
+    this.querySelectorAll(".chipbtn").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    S.gramsGroup = b.dataset.grp;
+  });
+
+  var topicBox = $("topic-chips");
+  CATS.forEach(function(c){
+    var b = document.createElement("button");
+    b.className = "chipbtn"; b.type="button"; b.textContent = c; b.dataset.cat = c;
+    topicBox.appendChild(b);
+  });
+  topicBox.addEventListener("click", function(e){
+    var b = e.target.closest("[data-cat]"); if(!b) return;
+    b.classList.toggle("on");
+    S.topics = Array.prototype.slice.call(topicBox.querySelectorAll(".chipbtn.on")).map(function(x){ return x.dataset.cat; });
+  });
+
+  /* ================= build session ================= */
+  function buildQueue(pool){
+    return shuffle(pool).map(function(src){
+      var q = {
+        cat:src.cat, type:src.type, q:src.q, h1:src.h1, h2:src.h2, ex:src.ex,
+        o:src.o.slice(), a:src.a, unit:src.unit || ""
+      };
+      if(q.type !== "tf"){
+        var idxs = q.o.map(function(_,i){ return i; });
+        var order = shuffle(idxs);
+        var newO = order.map(function(i){ return q.o[i]; });
+        var oldA = Array.isArray(q.a) ? q.a : [q.a];
+        var newA = oldA.map(function(a){ return order.indexOf(a); });
+        q.o = newO;
+        q.a = Array.isArray(src.a) ? newA : newA[0];
+      }
+      return q;
+    });
+  }
+
+  function startSession(pool, limit){
+    var list = limit && limit < pool.length ? shuffle(pool).slice(0, limit) : pool;
+    S.queue = buildQueue(list);
+    S.idx = 0; S.answers = []; S.hints = 0; S.startedAt = Date.now();
+    $("q-total").textContent = S.queue.length;
+    show("quiz");
+    renderQuestion();
+  }
+
+  $("btn-start").addEventListener("click", function(){
+    var pool = BANK;
+    var limit = S.len;
+    if(S.mode === "topic"){
+      if(S.topics.length){ pool = BANK.filter(function(q){ return S.topics.indexOf(q.cat) >= 0; }); }
+      limit = 0;
+    } else if(S.mode === "grams"){
+      pool = gramsPool();
+      limit = 0;
+    }
+    if(!pool.length){ return; }
+    startSession(pool, limit);
+  });
+
+  /* ================= render question ================= */
+  function renderQuestion(){
+    var q = S.queue[S.idx];
+    S.checked = false; S.sel = [];
+
+    $("q-pos").textContent = S.idx + 1;
+    $("q-cat").textContent = q.cat;
+    $("q-text").textContent = q.q;
+    $("q-bar").style.width = (S.idx / S.queue.length * 100) + "%";
+
+    var hintBtn = $("btn-hint");
+    hintBtn.classList.remove("used");
+    hintBtn.textContent = "💡 Подсказка";
+    hintBtn.disabled = false;
+
+    var hb = $("q-hint");
+    hb.hidden = true; hb.innerHTML = "";
+    $("q-feedback").hidden = true;
+    $("q-feedback").className = "feedback";
+
+    var pn = $("q-prev");
+    if(q.prev){
+      pn.hidden = false;
+      pn.innerHTML = '<span class="ic">↩</span><span>В прошлый раз здесь был ответ: <b>' + esc(q.prev) + '</b></span>';
+    } else {
+      pn.hidden = true;
+      pn.innerHTML = "";
+    }
+
+    $("btn-check").hidden = false;
+    $("btn-check").disabled = true;
+    $("btn-check").textContent = "Проверить";
+    $("btn-next").hidden = true;
+    $("btn-next").textContent = (S.idx === S.queue.length - 1) ? "Показать результат" : "Далее →";
+
+    var box = $("q-options");
+    box.innerHTML = "";
+
+    if(q.type === "number"){
+      var row = document.createElement("div");
+      row.className = "numrow";
+      var inp = document.createElement("input");
+      inp.type = "number"; inp.min = "0"; inp.step = "1";
+      inp.placeholder = "0";
+      inp.id = "q-num";
+      var unit = document.createElement("span");
+      unit.className = "unit"; unit.textContent = q.unit;
+      row.appendChild(inp); row.appendChild(unit);
+      box.appendChild(row);
+      inp.addEventListener("input", function(){
+        $("btn-check").disabled = inp.value.trim() === "";
+      });
+      setTimeout(function(){ inp.focus(); }, 60);
+      return;
+    }
+
+    q.o.forEach(function(text, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "option" + (q.type === "multi" ? " multi" : "");
+      b.dataset.i = i;
+      var k = document.createElement("span");
+      k.className = "key";
+      k.textContent = String(i+1);
+      var t = document.createElement("span");
+      t.textContent = text;
+      b.appendChild(k); b.appendChild(t);
+      b.addEventListener("click", function(){ toggleOption(i); });
+      box.appendChild(b);
+    });
+  }
+
+  function toggleOption(i){
+    if(S.checked) return;
+    var q = S.queue[S.idx];
+    if(q.type === "multi"){
+      var pos = S.sel.indexOf(i);
+      if(pos >= 0) S.sel.splice(pos,1); else S.sel.push(i);
+    } else {
+      S.sel = [i];
+    }
+    Array.prototype.forEach.call($("q-options").children, function(el){
+      var i2 = parseInt(el.dataset.i,10);
+      var on = S.sel.indexOf(i2) >= 0;
+      el.classList.toggle("sel", on);
+      var keyEl = el.querySelector(".key");
+      if(keyEl) keyEl.textContent = on && q.type === "multi" ? "✓" : String(i2 + 1);
+    });
+    $("btn-check").disabled = S.sel.length === 0;
+  }
+
+  /* ================= hint ================= */
+  var hintLevel = 0;
+  $("btn-hint").addEventListener("click", function(){
+    var q = S.queue[S.idx];
+    var hb = $("q-hint");
+    hintLevel = (hintLevel + 1);
+    hb.hidden = false;
+
+    if(hintLevel === 1){
+      S.hints++;
+      hb.innerHTML = '<b>Подсказка</b>' + esc(q.h1) +
+        '<div class="lvl2 quiet" style="margin-top:8px">Нажми ещё раз — будет почти ответ.</div>';
+      $("btn-hint").textContent = "💡 Ещё подсказка";
+      $("btn-hint").classList.add("used");
+    } else {
+      hb.innerHTML = '<b>Подсказка</b>' + esc(q.h1) +
+        '<div class="lvl2"><b style="display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#B0602C;margin-bottom:4px">Сужаем выбор</b>' + esc(narrowText(q)) + '</div>';
+      $("btn-hint").textContent = "💡 Подсказки показаны";
+      $("btn-hint").disabled = true;
+    }
+  });
+
+  function narrowText(q){
+    if(q.type === "multi") return "Верных вариантов — " + q.a.length + " из " + q.o.length + ".";
+    if(q.type === "tf" || q.o.length === 2) return "Один из двух вариантов верен — вспомни правило.";
+    var correct = q.a;
+    var rest = q.o.map(function(_, i){ return i; }).filter(function(i){ return i !== correct; });
+    var pick = rest[Math.floor(Math.random() * rest.length)];
+    var pair = shuffle([correct, pick]);
+    return "Ответ — один из двух: «" + q.o[pair[0]] + "» или «" + q.o[pair[1]] + "».";
+  }
+
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  /* ================= слабые места ================= */
+  var STATS_KEY = "cc-stats";
+
+  function loadStats(){
+    try { return JSON.parse(localStorage.getItem(STATS_KEY) || "{}") || {}; } catch(e){ return {}; }
+  }
+  function saveStats(s){
+    try { localStorage.setItem(STATS_KEY, JSON.stringify(s)); } catch(e){}
+  }
+  function weakQuestions(){
+    var st = loadStats();
+    var list = BANK.filter(function(q){ var r = st[q.q]; return r && r.w > 0; });
+    list.sort(function(a, b){ return st[b.q].w - st[a.q].w; });
+    return list.slice(0, 100);
+  }
+  function refreshWeak(){
+    var n = weakQuestions().length;
+    var b = $("btn-weak");
+    if(!b) return;
+    b.hidden = n === 0;
+    b.textContent = "Слабые места (" + n + ")";
+  }
+
+  /* ================= check ================= */
+  function correctText(q){
+    if(q.type === "number") return q.a + (q.unit ? " " + q.unit : "");
+    if(q.type === "multi") return q.a.map(function(i){ return q.o[i]; }).join(" · ");
+    return q.o[q.a];
+  }
+
+  function givenText(q, given){
+    if(q.type === "number") return isNaN(given.val) ? "—" : given.val + (q.unit ? " " + q.unit : "");
+    if(!given || !given.length) return "—";
+    return given.map(function(i){ return q.o[i]; }).join(" · ");
+  }
+
+  function isCorrect(q, sel){
+    if(q.type === "number") return Number(sel.val) === q.a;
+    if(q.type === "multi"){
+      if(sel.length !== q.a.length) return false;
+      var x = sel.slice().sort().join(","), y = q.a.slice().sort().join(",");
+      return x === y;
+    }
+    return sel[0] === q.a;
+  }
+
+  $("btn-check").addEventListener("click", function(){
+    var q = S.queue[S.idx];
+    var given;
+    if(q.type === "number"){
+      given = { val: parseFloat($("q-num").value) };
+    } else {
+      given = S.sel.slice();
+    }
+    var ok = isCorrect(q, given);
+    S.checked = true;
+
+    /* mark options */
+    if(q.type !== "number"){
+      Array.prototype.forEach.call($("q-options").children, function(el){
+        var i = parseInt(el.dataset.i,10);
+        el.disabled = true;
+        var isAns = q.type === "multi" ? q.a.indexOf(i) >= 0 : q.a === i;
+        var isSel = S.sel.indexOf(i) >= 0;
+        if(isAns) el.classList.add("ok");
+        if(isSel && !isAns) el.classList.add("no");
+        if(isSel && isAns) el.classList.add("sel");
+      });
+    } else {
+      var inp = $("q-num");
+      if(inp){ inp.disabled = true; inp.style.borderColor = ok ? "#8FBF9E" : "#DFA597"; }
+    }
+
+    var fb = $("q-feedback");
+    fb.hidden = false;
+    fb.className = "feedback " + (ok ? "ok" : "bad");
+    var fbTitle = ok
+      ? (q.prev ? "✅ Верно — в прошлый раз было «" + esc(q.prev) + "»" : "✅ Верно")
+      : "❌ Неверно";
+    fb.innerHTML =
+      '<div class="fh">' + fbTitle + '</div>' +
+      (ok ? "" : '<div class="ans">Правильный ответ: <b>' + esc(correctText(q)) + '</b></div>') +
+      '<div class="ex">' + esc(q.ex) + '</div>';
+
+    S.answers.push({ q:q, ok:ok, given:given });
+
+    $("btn-check").hidden = true;
+    $("btn-next").hidden = false;
+    $("btn-hint").disabled = true;
+    $("q-bar").style.width = ((S.idx + 1) / S.queue.length * 100) + "%";
+
+    var nb = $("btn-next");
+    nb.focus({preventScroll:true});
+  });
+
+  $("btn-next").addEventListener("click", function(){
+    if(S.idx < S.queue.length - 1){
+      S.idx++;
+      hintLevel = 0;
+      renderQuestion();
+    } else {
+      finish();
+    }
+  });
+
+  $("btn-quit").addEventListener("click", function(){
+    var b = $("btn-quit");
+    if(b.dataset.armed === "1"){ b.dataset.armed = "0"; b.textContent = "← выйти"; show("start"); return; }
+    b.dataset.armed = "1";
+    b.textContent = "Точно выйти? Нажми ещё раз";
+    setTimeout(function(){ b.dataset.armed = "0"; b.textContent = "← выйти"; }, 3000);
+  });
+
+  /* ================= finish ================= */
+  function fmtTime(ms){
+    var s = Math.round(ms/1000);
+    var m = Math.floor(s/60);
+    var r = s % 60;
+    return m + ":" + (r<10?"0":"") + r;
+  }
+
+  function finish(){
+    var total = S.answers.length;
+    var correct = S.answers.filter(function(a){ return a.ok; }).length;
+    var pct = total ? Math.round(correct/total*100) : 0;
+
+    var ring = $("ring-fg");
+    var circ = 2 * Math.PI * 70;
+    ring.setAttribute("stroke-dasharray", circ);
+    ring.setAttribute("stroke-dashoffset", circ);
+    ring.setAttribute("stroke", pct >= 80 ? "#5F7F4E" : (pct >= 60 ? "#C08A3E" : "#B8402B"));
+
+    $("res-pct").textContent = pct + "%";
+    $("res-correct").textContent = correct;
+    $("res-wrong").textContent = total - correct;
+    $("res-time").textContent = fmtTime(Date.now() - S.startedAt);
+
+    var verdict, sub;
+    if(pct >= 90){ verdict = "Отличная работа"; sub = "Ты знаешь техкарты. Перед сменой достаточно быстро пролистать шпаргалку."; }
+    else if(pct >= 75){ verdict = "Хорошо, но есть пробелы"; sub = "Основа есть. Разбери ошибки ниже — и повтори раздел «Пропорции» и техкарты."; }
+    else if(pct >= 55){ verdict = "Нужно повторить"; sub = "Пока это уровень «примерно помню». Открой шпаргалку и пройди экзамен заново."; }
+    else { verdict = "Пока рано"; sub = "Сначала шпаргалка и техкарты, потом экзамен. Постепенно дойдёшь до 90%."; }
+    $("res-verdict").textContent = verdict;
+    $("res-sub").textContent = sub;
+
+    setTimeout(function(){
+      ring.style.transition = "stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)";
+      ring.setAttribute("stroke-dashoffset", circ * (1 - pct/100));
+    }, 80);
+
+    /* bars by category */
+    var byCat = {};
+    S.answers.forEach(function(a){
+      if(!byCat[a.q.cat]) byCat[a.q.cat] = { t:0, ok:0 };
+      byCat[a.q.cat].t++;
+      if(a.ok) byCat[a.q.cat].ok++;
+    });
+    var bars = $("res-bars");
+    bars.innerHTML = "";
+    Object.keys(byCat).sort().forEach(function(c){
+      var d = byCat[c];
+      var p = Math.round(d.ok/d.t*100);
+      var el = document.createElement("div");
+      el.className = "baritem" + (p < 60 ? " low" : "");
+      el.innerHTML = '<div class="bl"><span>' + esc(c) + '</span><span>' + d.ok + "/" + d.t + '</span></div>' +
+        '<div class="track"><i style="width:0%"></i></div>';
+      bars.appendChild(el);
+      setTimeout(function(){ el.querySelector("i").style.width = p + "%"; }, 120);
+    });
+
+    /* mistakes */
+    var wrong = S.answers.filter(function(a){ return !a.ok; });
+    var wrap = $("res-mistakes-wrap");
+    var list = $("res-mistakes");
+    list.innerHTML = "";
+    if(wrong.length){
+      wrap.hidden = false;
+      wrong.forEach(function(a){
+        var q = a.q;
+        var givenTxt = givenText(q, a.given);
+        var d = document.createElement("div");
+        d.className = "mist";
+        d.innerHTML = '<div class="mq">' + esc(q.q) + '</div>' +
+          '<div class="ma">Ты ответил: <em>' + esc(givenTxt || "—") + '</em><br>' +
+          'Правильно: <b>' + esc(correctText(q)) + '</b><br>' + esc(q.ex) + '</div>';
+        list.appendChild(d);
+      });
+    } else {
+      wrap.hidden = true;
+    }
+
+    $("btn-retry-wrong").hidden = wrong.length === 0;
+
+    /* best score */
+    var best = 0;
+    try { best = parseInt(localStorage.getItem("cc-best") || "0", 10) || 0; } catch(err){}
+    if(pct > best){
+      best = pct;
+      try { localStorage.setItem("cc-best", String(best)); } catch(err){}
+    }
+    $("best-score").textContent = best ? best + "%" : "—";
+
+    S.wrongPool = wrong.map(function(a){ return a.q; });
+    S.wrongData = wrong.slice();
+
+    /* память слабых мест */
+    var st = loadStats();
+    S.answers.forEach(function(a){
+      var key = a.q.q;
+      var rec = st[key] || { s: 0, w: 0 };
+      rec.s++;
+      if(!a.ok) rec.w++;
+      st[key] = rec;
+    });
+    saveStats(st);
+    refreshWeak();
+
+    show("result");
+  }
+
+  /* ================= result buttons ================= */
+  $("btn-again").addEventListener("click", function(){ refreshWeak(); show("start"); });
+
+  $("btn-weak").addEventListener("click", function(){
+    var list = weakQuestions();
+    if(!list.length) return;
+    startSession(list, 0);
+  });
+
+  $("btn-retry-wrong").addEventListener("click", function(){
+    var data = (S.wrongData && S.wrongData.length)
+      ? S.wrongData
+      : (S.wrongPool || []).map(function(q){ return { q:q, given:null }; });
+    if(!data.length) return;
+    var src = data.map(function(a){
+      var q = a.q;
+      return {
+        cat:q.cat, type:q.type, q:q.q, o:q.o.slice(), a:q.a,
+        h1:q.h1, h2:q.h2, ex:q.ex, unit:q.unit,
+        prev: a.given ? givenText(q, a.given) : null
+      };
+    });
+    S.queue = [];
+    src.forEach(function(s){
+      var q = {
+        cat:s.cat, type:s.type, q:s.q, h1:s.h1, h2:s.h2, ex:s.ex,
+        o:s.o.slice(), a:s.a, unit:s.unit || "", prev:s.prev || null
+      };
+      if(q.type !== "tf"){
+        var idxs = q.o.map(function(_,i){ return i; });
+        var order = shuffle(idxs);
+        var newO = order.map(function(i){ return q.o[i]; });
+        var oldA = Array.isArray(q.a) ? q.a : [q.a];
+        var newA = oldA.map(function(a){ return order.indexOf(a); });
+        q.o = newO;
+        q.a = Array.isArray(s.a) ? newA : newA[0];
+      }
+      S.queue.push(q);
+    });
+    S.idx = 0; S.answers = []; S.hints = 0; S.startedAt = Date.now(); hintLevel = 0;
+    $("q-total").textContent = S.queue.length;
+    show("quiz");
+    renderQuestion();
+  });
+
+  /* ================= cheat sheet ================= */
+  var backTo = "start";
+  function openCheat(){
+    backTo = $("screen-quiz").classList.contains("active") ? "quiz" :
+             ($("screen-result").classList.contains("active") ? "result" : "start");
+    show("cheat");
+  }
+  $("btn-cheat").addEventListener("click", openCheat);
+  $("btn-cheat-res").addEventListener("click", openCheat);
+  $("btn-cheat-top").addEventListener("click", openCheat);
+  $("btn-back").addEventListener("click", function(){ show(backTo); });
+
+  /* ================= keyboard ================= */
+  document.addEventListener("keydown", function(e){
+    if(!$("screen-quiz").classList.contains("active")) return;
+    if(e.key === "Enter"){
+      if(!$("btn-check").hidden && !$("btn-check").disabled) $("btn-check").click();
+      else if(!$("btn-next").hidden) $("btn-next").click();
+      return;
+    }
+    var q = S.queue[S.idx];
+    if(!q || q.type === "number" || S.checked) return;
+    var n = parseInt(e.key, 10);
+    if(n >= 1 && n <= q.o.length){
+      e.preventDefault();
+      toggleOption(n - 1);
+    }
+  });
+
+  /* ================= init ================= */
+  try {
+    var b = parseInt(localStorage.getItem("cc-best") || "0", 10);
+    if(b) $("best-score").textContent = b + "%";
+  } catch(err){}
+
+  refreshWeak();
+})();
+</script>
+</body>
+</html>
