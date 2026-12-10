@@ -1,0 +1,37 @@
+name: Collect Users
+
+on:
+  schedule:
+    - cron: '0 * * * *' # Запускать каждый час
+  workflow_dispatch: # Добавляет кнопку для ручного запуска
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Разрешаем GitHub сохранять файл users.txt обратно
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run collector
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: python collect_users.py
+
+      - name: Commit and push changes
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add users.txt
+          git commit -m "Update users list" || echo "No changes to commit"
+          git push
